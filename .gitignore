@@ -1,13 +1,12 @@
-# Ignorar bases de datos y respaldos
 *.sql
 *.tar.gz
-*.bak
+*.tar
+*.bak*
+*.py.funcional
+*.py.seguro
 data/
 db_data/
 logs/
-
-# Ignorar archivos de configuración sensible y archivos de sistema
+logs_operativos/
 .env
 __pycache__/
-*.pyc
-.DS_Store
