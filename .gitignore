@@ -5,3 +5,6 @@ __pycache__/
 *.sql
 !database_structure.sql
 data/
+*.tar
+*.tar.gz
+*.deb
