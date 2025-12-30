@@ -1,0 +1,203 @@
+import hashlib
+import mariadb
+import time
+import sys
+import os
+import importlib.util
+import random
+
+def get_db_connection():
+    try:
+        return mariadb.connect(
+            user="root",
+            password="cygnus_root",
+            host="127.0.0.1",
+            port=3306,
+            database="cygnus_db"
+        )
+    except:
+        return None
+
+def login_user(u, p):
+    conn = get_db_connection()
+    if not conn: return None
+    cur = conn.cursor()
+    try:
+        # Wilmer: Seguridad SHA-256 con retrocompatibilidad
+        p_hash = hashlib.sha256(p.encode()).hexdigest()
+        cur.execute('SELECT nombre, rol, oficina_asignada, password FROM usuarios WHERE username = %s', (u,))
+        res = cur.fetchone()
+        if res:
+            db_pass = res[3]
+            # Compara con hash o texto plano para evitar bloqueos
+            if db_pass == p_hash or db_pass == p:
+                return (res[0], res[1], res[2])
+        return None
+    except Exception as e:
+        print(f'Error en login: {e}')
+        return None
+    finally:
+        if conn: conn.close()
+def get_account_config(phone_num):
+    conn = get_db_connection()
+    if not conn: return {}
+    cur = conn.cursor()
+    config = {}
+    try:
+        cur.execute("CREATE TABLE IF NOT EXISTS system_accounts (phone_num VARCHAR(20) PRIMARY KEY, api_key TEXT, session_id TEXT)")
+        cur.execute("SELECT api_key, session_id FROM system_accounts WHERE phone_num = %s", (phone_num,))
+        row = cur.fetchone()
+        if row: config = {'api_key': row[0], 'session_id': row[1]}
+    except: pass
+    finally:
+        if conn: conn.close()
+    return config
+
+def get_all_accounts():
+    conn = get_db_connection()
+    if not conn: return []
+    cur = conn.cursor()
+    try:
+        cur.execute("SELECT phone_num FROM system_accounts")
+        return [row[0] for row in cur.fetchall()]
+    except: return []
+    finally:
+        if conn: conn.close()
+
+def save_account_config(phone_num, api_key, session_id):
+    conn = get_db_connection()
+    if not conn: return False
+    if not session_id or not str(session_id).strip():
+        limpio = "".join(filter(str.isdigit, str(phone_num)))
+        session_id = f"sid_{limpio}"
+    cur = conn.cursor()
+    try:
+        cur.execute("""
+            INSERT INTO system_accounts (phone_num, api_key, session_id)
+            VALUES (%s, %s, %s)
+            ON DUPLICATE KEY UPDATE api_key=%s, session_id=%s
+        """, (phone_num, api_key, session_id, api_key, session_id))
+        conn.commit()
+        return True
+    except: return False
+    finally:
+        if conn: conn.close()
+
+def save_and_cross_data(campana_nombre, contactos):
+    if contactos and len(contactos) <= 5:
+        return contactos, [], []
+    conn = get_db_connection()
+    if not conn: return contactos, [], []
+    cur = conn.cursor()
+    final_list, dups_list, errs_list, vistos = [], [], [], set()
+    try:
+        cur.execute("CREATE TABLE IF NOT EXISTS reportes (id INT AUTO_INCREMENT PRIMARY KEY, campana VARCHAR(100), nombre_contacto VARCHAR(100), numero VARCHAR(20), fecha_envio DATETIME, estado VARCHAR(20))")
+        cur.execute("SELECT numero FROM reportes")
+        db_nums = {str(row[0]).strip() for row in cur.fetchall()}
+        for c in contactos:
+            p_raw = str(c.get("Telefono", c.get("telefono", ""))).strip()
+            limpio = "".join(filter(str.isdigit, p_raw))
+            if len(limpio) >= 10:
+                final = "+1" + limpio if len(limpio) == 10 else ("+" + limpio if limpio.startswith("1") else limpio)
+                if final in db_nums or final in vistos:
+                    dups_list.append(c)
+                else:
+                    vistos.add(final)
+                    nuevo_c = c.copy()
+                    nuevo_c["Telefono"] = final
+                    final_list.append(nuevo_c)
+        return final_list, dups_list, errs_list
+    except: return contactos, [], []
+    finally:
+        if conn: conn.close()
+
+def execute_real_send(campana, lista, url_video, mensaje_texto, placeholder, sender_num):
+    # Wilmer: Sistema de Cola con Freno de Emergencia (Fase 004)
+    conn = get_db_connection()
+    if not conn: return False
+    cur = conn.cursor()
+    try:
+        # Encolar contactos masivamente
+        for contacto in lista:
+            nombre = contacto.get('Nombre', 'Cliente')
+            numero = contacto.get('Telefono', '')
+            cur.execute("""
+                INSERT INTO cola_envios (campana, numero, nombre_contacto, mensaje, url_video, sender_num, estado)
+                VALUES (%s, %s, %s, %s, %s, %s, 'ESPERA')
+            """, (campana, numero, nombre, mensaje_texto, url_video, sender_num))
+
+        # Activar o Reiniciar el Semáforo para este número específico
+        cur.execute("""
+            INSERT INTO motor_status (sender_num, estado, ultimo_error)
+            VALUES (%s, 'CORRIENDO', NULL)
+            ON DUPLICATE KEY UPDATE estado = 'CORRIENDO', ultimo_error = NULL
+        """, (sender_num,))
+
+        conn.commit()
+        placeholder.success(f'🚀 {len(lista)} mensajes encolados para el emisor {sender_num}.')
+        return True
+    except Exception as e:
+        placeholder.error(f'❌ Error de encolado: {e}')
+        return False
+    finally:
+        conn.close()
+
+def delete_from_blacklist(numbers):
+    if not numbers: return False
+    conn = get_db_connection()
+    if not conn: return False
+    cur = conn.cursor()
+    try:
+        # Crea los placeholders %s según la cantidad de números
+        placeholders = ', '.join(['%s'] * len(numbers))
+        cur.execute(f"DELETE FROM blacklist WHERE numero IN ({placeholders})", tuple(numbers))
+        conn.commit()
+        return True
+    except: return False
+    finally:
+        if conn: conn.close()
+
+def get_all_users():
+    conn = get_db_connection()
+    if not conn: return []
+    cur = conn.cursor()
+    try:
+        cur.execute("SELECT username, nombre, rol, oficina_asignada FROM usuarios")
+        return cur.fetchall()
+    except: return []
+    finally:
+        if conn: conn.close()
+
+def save_user(u, p, n, r, o):
+    conn = get_db_connection()
+    if not conn: return False
+    cur = conn.cursor()
+    try:
+        cur.execute("SELECT password FROM usuarios WHERE username = %s", (u,))
+        row = cur.fetchone()
+        if row: # EDICIÓN
+            p_raw = p if p and p.strip() else row[0]
+            pass_final = hashlib.sha256(p_raw.encode()).hexdigest() if len(p_raw) != 64 else p_raw
+            p_final = hashlib.sha256(pass_final.encode()).hexdigest() if pass_final else pass_final
+            cur.execute('UPDATE usuarios SET password=%s, nombre=%s, rol=%s, oficina_asignada=%s WHERE username=%s', (p_final, n, r, o, u))
+        else: # CREACIÓN
+            p_hash = hashlib.sha256(p.encode()).hexdigest()
+            cur.execute('INSERT INTO usuarios (username, password, nombre, rol, oficina_asignada) VALUES (%s, %s, %s, %s, %s)', (u, p_hash, n, r, o))
+        conn.commit()
+        return True
+    except: return False
+    finally:
+        if conn: conn.close()
+
+def delete_user(username):
+    if username == 'admin': return False
+    conn = get_db_connection()
+    if not conn: return False
+    cur = conn.cursor()
+    try:
+        cur.execute("DELETE FROM usuarios WHERE username = %s", (username,))
+        conn.commit()
+        return True
+    except: return False
+    finally:
+        if conn: conn.close()

@@ -1,0 +1,26 @@
+services:
+  mariadb:
+    image: mariadb:latest
+    container_name: cbh_mariadb
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: cygnus_root
+      MYSQL_DATABASE: cygnus_db
+    volumes:
+      - ./data/mysql:/var/lib/mysql
+    network_mode: host
+
+  app:
+    build: .
+    container_name: cbh_hub
+    restart: always
+    volumes:
+      - .:/app
+    network_mode: host
+    environment:
+      - DB_HOST=127.0.0.1
+      - DB_NAME=cygnus_db
+      - DB_USER=root
+      - DB_PASSWORD=cygnus_root
+    depends_on:
+      - mariadb

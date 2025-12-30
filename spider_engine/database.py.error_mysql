@@ -1,0 +1,93 @@
+import mariadb
+import time
+import sys
+import os
+import importlib.util
+import random
+
+def get_db_connection():
+    try:
+        return mariadb.connect(user="root", password="cygnus_root", host="127.0.0.1", port=3306, database="cygnus_db")
+    except: return None
+
+def login_user(u, p):
+    if u == "admin" and p == "cygnus2025": return ("Wilmer",)
+    return None
+
+def save_and_cross_data(campana_nombre, contactos):
+    if contactos and len(contactos) <= 5:
+        return contactos, [], []
+    conn = get_db_connection()
+    if not conn: return contactos, [], []
+    cur = conn.cursor()
+    final_list, dups_list, errs_list, vistos = [], [], [], set()
+    try:
+        cur.execute("SELECT numero FROM reportes")
+        db_nums = {str(row[0]).strip() for row in cur.fetchall()}
+        for c in contactos:
+            p_raw = str(c.get("Telefono", c.get("telefono", ""))).strip()
+            s_raw = str(c.get("telefono secundario", c.get("Telefono Secundario", ""))).strip()
+            fila_valida = False
+            for raw in [p_raw, s_raw]:
+                if not raw or str(raw).lower() == "nan" or raw.strip() == "": continue
+                raw_fix = str(raw).split(".")[0]
+                limpio = "".join(filter(str.isdigit, raw_fix))
+                if len(limpio) >= 10:
+                    if len(limpio) == 10: final = "+1" + limpio
+                    elif len(limpio) == 11 and limpio.startswith("1"): final = "+" + limpio
+                    else: final = limpio
+                    if final in db_nums or final in vistos:
+                        dups_list.append(c)
+                    else:
+                        vistos.add(final)
+                        nuevo_c = c.copy()
+                        nuevo_c["Telefono"] = final
+                        final_list.append(nuevo_c)
+                        fila_valida = True
+                else:
+                    c_err = c.copy()
+                    c_err["Motivo"] = f"Número incompleto ({raw})"
+                    errs_list.append(c_err)
+            if not fila_valida and p_raw.strip() == "" and c not in errs_list:
+                c_err = c.copy()
+                c_err["Motivo"] = "Campo de teléfono vacío"
+                errs_list.append(c_err)
+        conn.close()
+        return final_list, dups_list, errs_list
+    except:
+        if conn: conn.close()
+        return contactos, [], []
+
+def execute_real_send(campana, lista, url_video, mensaje_texto, placeholder):
+    spider_path = "/app/spider_engine/spider.py"
+    if not os.path.exists(spider_path):
+        placeholder.error("❌ Error: No se halló el spider")
+        return
+    spec = importlib.util.spec_from_file_location("spider", spider_path)
+    spider = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(spider)
+    total = len(lista)
+    for i, contacto in enumerate(lista):
+        nombre = contacto.get('Nombre', 'Cliente')
+        numero = str(contacto.get('Telefono', '')).strip()
+        p_nom = str(nombre).split()[0] if nombre and str(nombre).lower() not in ["n/a", "cliente", "nan", ""] else ""
+        s_pers = [f"¡Hola {p_nom}! 👋", f"Qué tal, {p_nom}. 😊", f"Buen día, {p_nom}.", f"Un gusto saludarle, {p_nom}.", f"Estimado/a {p_nom}, espero se encuentre bien.", f"Cordial saludo, {p_nom}.", f"{p_nom}, ¿cómo está?", f"Hola {p_nom}, le escribo por lo siguiente:"]
+        s_gen = ["¡Hola! Buen día. 👋", "Estimado/a, un gusto saludarle.", "Hola, ¿cómo se encuentra hoy?"]
+        saludo = random.choice(s_pers) if p_nom else random.choice(s_gen)
+        msg_final = f"{saludo}\n\n{mensaje_texto}"
+        espera = 8 + random.randint(0, 8)
+        placeholder.warning(f"⏳ Espera humana: {espera}s... ({i+1}/{total})")
+        time.sleep(espera)
+        placeholder.info(f"🚀 Enviando a: {nombre} ({numero})")
+        try:
+            exito, respuesta = spider.main(numero, msg_final, url_video)
+            if exito:
+                conn = get_db_connection()
+                if conn:
+                    cur = conn.cursor()
+                    cur.execute("INSERT INTO reportes (campana, nombre_contacto, numero, fecha_envio, estado) VALUES (%s, %s, %s, NOW(), %s)", (campana, nombre, numero, 'Enviado'))
+                    conn.commit()
+                    conn.close()
+            else: placeholder.error(f"❌ Falló {nombre}: {respuesta}")
+        except Exception as e: placeholder.error(f"💥 Error: {e}")
+    placeholder.success(f"✅ Campaña '{campana}' terminada.")

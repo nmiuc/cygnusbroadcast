@@ -1,0 +1,3615 @@
+=== REPORTE DE ESTADO OPERATIVO ACTUAL (TODO EL PROYECTO) ===
+Generado el: Sun Dec 28 02:30:59 UTC 2025
+Ruta actual: /home/nmiuc/ssll/cbh
+------------------------------------------------------------
+
+--- ESTRUCTURA DE ARCHIVOS ---
+.
+./negrear_transparente.py
+./data
+./data/mariadb_store
+./data/mariadb_store/aria_log_control
+./data/mariadb_store/multi-master.info
+./data/mariadb_store/ibdata1
+./data/mariadb_store/cygnus_db
+./data/mariadb_store/performance_schema
+./data/mariadb_store/ib_logfile0
+./data/mariadb_store/ib_buffer_pool
+./data/mariadb_store/aria_log.00000001
+./data/mariadb_store/mysql
+./data/mariadb_store/sys
+./data/mariadb_store/mysql_upgrade_info
+./data/mysql
+./data/mysql/undo003
+./data/mysql/aria_log_control
+./data/mysql/ddl_recovery.log
+./data/mysql/multi-master.info
+./data/mysql/ibdata1
+./data/mysql/undo001
+./data/mysql/cygnus_db
+./data/mysql/undo002
+./data/mysql/performance_schema
+./data/mysql/mariadb_upgrade_info
+./data/mysql/ib_logfile0
+./data/mysql/ib_buffer_pool
+./data/mysql/aria_log.00000001
+./data/mysql/ibtmp1
+./data/mysql/mysql
+./data/mysql/sys
+./data/mysql/tc.log
+./reparar_indentacion.sh
+./audit_report.txt
+./cloudflared-linux-amd64.deb
+./test_auth.py
+./test_envio_video.py
+./hub
+./hub/main.py.bak_btn
+./hub/main.py.bak_clean
+./hub/main.py.bak_emergencia
+./hub/main.py.final.bak
+./hub/main.py.bak_diag
+./hub/main.py.congelado_v1
+./hub/auth.py
+./hub/main.py.bak3
+./hub/main.py.seguro
+./hub/main.py.bak_float
+./hub/main.py.bak_syntax
+./hub/main.py.bak_congelado
+./hub/main.py
+./hub/__pycache__
+./hub/__pycache__/auth.cpython-39.pyc
+./hub/main.py.bak
+./hub/main.py.bak_expander
+./hub/main.py.bak4
+./hub/main.py.bak_firma
+./hub/main.py.bak_final
+./hub/assets
+./hub/assets/logo.webp
+./requirements.txt
+./diagnostico_final_api.py
+./corregir_emisor_automatico.sh
+./test_directo_wilmer.py
+./fijar_sistema_cygnus.sh
+./fix_database_final.sh
+./test_api_oficial.py
+./negrear.py
+./wipe.sh
+./corregir_y_auditar.sh
+./Dockerfile
+./reparar_sistema.sh
+./fix_and_professionalize.py
+./test_envio_puro.py
+./test_conexion_config.py
+./reparar_sintaxis.sh
+./hacer_errores_visibles.sh
+./investigar_api.py
+./update_spider_multicanal.sh
+./restaurar_codigo.sh
+./fix_main_expander.py
+./fix_database_syntax.sh
+./test_logica_simple.py
+./reparar_hub_final.sh
+./test_video.py
+./fix_diagnostico.sh
+./docker-compose.yml
+./profesionalizar_sistema.sh
+./db_cleaner.py
+./webhook_receiver.py
+./aplicar_regla_5.sh
+./reporte_completo_20251228_0230.txt
+./activar_limpieza.sh
+./test_lectura_mensajes.py
+./restaurar_db.sh
+./db
+./db/estructura_congelada_v1.sql
+./db/init.sql
+./prueba_metodo_received.py
+./test_full_logic.py
+./fijar_cygnus_definitivo.sh
+./spider_engine
+./spider_engine/database.py.bak
+./spider_engine/database.py.fix.bak
+./spider_engine/database.py.bak_error
+./spider_engine/database.py.bak_estabilizado
+./spider_engine/database.py.bak_regla5
+./spider_engine/database.py.bak_auth
+./spider_engine/database.py.error_mysql
+./spider_engine/database.py.bak_final
+./spider_engine/database.py.bak_limpio
+./spider_engine/database.py.bak_funciona
+./spider_engine/database.py.bak_btn
+./spider_engine/database.py.bak_congelado
+./spider_engine/database.py.bak3
+./spider_engine/database.py.bak_audit
+./spider_engine/__pycache__
+./spider_engine/__pycache__/__init__.cpython-39.pyc
+./spider_engine/__pycache__/validator.cpython-39.pyc
+./spider_engine/__pycache__/database.cpython-39.pyc
+./spider_engine/__pycache__/spider.cpython-39.pyc
+./spider_engine/database.py
+./spider_engine/spider.py.congelado_v1
+./spider_engine/database.py.bak_float
+./spider_engine/database.py.final.bak
+./spider_engine/__init__.py
+./spider_engine/spider.py
+./spider_engine/validator.py
+./spider_engine/database.py.bak_reparacion
+./spider_engine/spider.py.bak_video_error
+./spider_engine/spider.py.bak_antes_de_volver_multimedia
+./spider_engine/database.py.bak_seguro
+./spider_engine/database.py.bak_diag
+./spider_engine/database.py.bak_expander
+./spider_engine/database.py.congelado_v1
+./spider_engine/database.py.bak2
+./spider_engine/spider.py.bak
+./spider_engine/database.py.bak_clean
+./restaurar_database_wilmer.sh
+./reset_db.sh
+./negrear_final.py
+
+--- CONTENIDO DE ARCHIVOS (LECTURA INTEGRAL) ---
+
+FILE_PATH: ./negrear_transparente.py
+-------------------------------------------
+import requests
+import os
+
+# --- CONFIGURACIÓN DE SEGURIDAD ---
+# Puedes poner el token aquí manualmente para la prueba
+API_TOKEN = "ESCRIBE_AQUI_TU_TOKEN_DE_WASENDER" 
+URL_BASE = "https://wasenderapi.com/api/v1/get_bajas" # Ajusta según tu documentación de WASender
+
+def negrear():
+    print(f"📡 Iniciando conexión con la API usando el Token: {API_TOKEN[:5]}***")
+    
+    # 1. PETICIÓN A LA API
+    try:
+        # Aquí es donde se usa la KEY en la URL
+        params = {'token': API_TOKEN}
+        response = requests.get(URL_BASE, params=params, timeout=10)
+        
+        print(f"🔗 URL consultada: {response.url}") # Aquí verás la KEY en la terminal
+        
+        if response.status_code == 200:
+            data = response.json()
+            # Asumimos que la API devuelve un objeto con una lista 'numeros'
+            bajas = data.get('numeros', [])
+            print(f"✅ Éxito: Se encontraron {len(bajas)} números en la API.")
+            print(f"📋 Números: {bajas}")
+            return bajas
+        else:
+            print(f"❌ Error de API (Status {response.status_code}): {response.text}")
+    except Exception as e:
+        print(f"❌ Error de conexión: {e}")
+    return []
+
+if __name__ == "__main__":
+    negrear()
+
+--- FIN DEL ARCHIVO ---
+
+FILE_PATH: ./reparar_indentacion.sh
+-------------------------------------------
+#!/bin/bash
+# Ruta del archivo
+MAIN_FILE="/home/nmiuc/ssll/cbh/hub/main.py"
+
+# 1. Crear backup de seguridad antes del arreglo
+cp "$MAIN_FILE" "${MAIN_FILE}.bak4"
+echo "✅ Backup creado: main.py.bak4"
+
+# 2. Eliminar quirúrgicamente las líneas 43 y 44 (las duplicadas con error de sangría)
+sed -i '43,44d' "$MAIN_FILE"
+
+echo "🚀 Indentación corregida. El sistema ya puede arrancar sin errores."
+
+--- FIN DEL ARCHIVO ---
+
+FILE_PATH: ./audit_report.txt
+-------------------------------------------
+=== REPORTE PARA AUDITORÍA CYGNUS HUB ===
+Generado el: Sat Dec 27 19:53:40 UTC 2025
+-------------------------------------------
+
+FILE_PATH: ./negrear_transparente.py
+-------------------------------------------
+import requests
+import os
+
+# --- CONFIGURACIÓN DE SEGURIDAD ---
+# Puedes poner el token aquí manualmente para la prueba
+API_TOKEN = "ESCRIBE_AQUI_TU_TOKEN_DE_WASENDER" 
+URL_BASE = "https://wasenderapi.com/api/v1/get_bajas" # Ajusta según tu documentación de WASender
+
+def negrear():
+    print(f"📡 Iniciando conexión con la API usando el Token: {API_TOKEN[:5]}***")
+    
+    # 1. PETICIÓN A LA API
+    try:
+        # Aquí es donde se usa la KEY en la URL
+        params = {'token': API_TOKEN}
+        response = requests.get(URL_BASE, params=params, timeout=10)
+        
+        print(f"🔗 URL consultada: {response.url}") # Aquí verás la KEY en la terminal
+        
+        if response.status_code == 200:
+            data = response.json()
+            # Asumimos que la API devuelve un objeto con una lista 'numeros'
+            bajas = data.get('numeros', [])
+            print(f"✅ Éxito: Se encontraron {len(bajas)} números en la API.")
+            print(f"📋 Números: {bajas}")
+            return bajas
+        else:
+            print(f"❌ Error de API (Status {response.status_code}): {response.text}")
+    except Exception as e:
+        print(f"❌ Error de conexión: {e}")
+    return []
+
+if __name__ == "__main__":
+    negrear()
+
+--- FIN DEL ARCHIVO ---
+
+FILE_PATH: ./test_auth.py
+-------------------------------------------
+import sys
+import os
+
+# Añadir la ruta del motor
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), 'spider_engine')))
+
+try:
+    from database import login_user, get_db_connection
+    print("✅ Módulos cargados correctamente.")
+except ImportError as e:
+    print(f"❌ Error al importar módulos: {e}")
+    sys.exit(1)
+
+# Prueba 1: Conexión a MariaDB
+print("\n--- TEST 1: Conexión a Base de Datos ---")
+conn = get_db_connection()
+if conn:
+    print("✅ Conexión exitosa a cbh_mariadb.")
+    conn.close()
+else:
+    print("❌ Fallo total de conexión. ¿Está el contenedor 'cbh_mariadb' corriendo?")
+
+# Prueba 2: Validación de Credenciales
+print("\n--- TEST 2: Validación de Credenciales ---")
+user_test = "admin"
+pass_test = "cygnus2025"
+resultado = login_user(user_test, pass_test)
+
+if resultado:
+    print(f"✅ Login Exitoso. Usuario reconocido: {resultado[0]}")
+else:
+    print(f"❌ Login Fallido. El motor rechazó 'admin' / 'cygnus2025'")
+
+--- FIN DEL ARCHIVO ---
+
+FILE_PATH: ./test_envio_video.py
+-------------------------------------------
+import requests
+import json
+
+def enviar_prueba_video():
+    url_api = "https://www.wasenderapi.com/api/send-message"
+    token = "3242e0a0cb4a33f4e62ef6769c962a664b4a50cefb152aab2784441621d5b3a3"
+    
+    headers = {
+        "Authorization": f"Bearer {token}",
+        "Content-Type": "application/json"
+    }
+    
+    payload = {
+        "to": "14077458775",
+        "text": "Hola Wilmer, esta es una prueba de video desde Cygnus Hub.",
+        "media_url": "https://files.catbox.moe/v1pnfl.mp4"
+    }
+    
+    print(f"🚀 Iniciando envío de video a {payload['to']}...")
+    
+    try:
+        response = requests.post(url_api, headers=headers, json=payload, timeout=60)
+        
+        if response.status_code in [200, 201]:
+            print("✅ ¡Éxito! El servidor de WASender aceptó el envío.")
+            print(f"Respuesta: {response.text}")
+        else:
+            print(f"❌ Error {response.status_code}")
+            print(f"Detalle: {response.text}")
+            
+    except Exception as e:
+        print(f"💥 Falló la conexión: {e}")
+
+if __name__ == "__main__":
+    enviar_prueba_video()
+
+--- FIN DEL ARCHIVO ---
+
+FILE_PATH: ./hub/auth.py
+-------------------------------------------
+import streamlit as st
+import os
+import sys
+
+# Forzar ruta para encontrar el motor
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
+from spider_engine.database import login_user
+
+def show_login():
+    st.markdown("""
+    <style>
+        header {visibility: hidden;}
+        .login-container { text-align: center; max-width: 280px; margin: auto; }
+        .login-title { color: #000000 !important; font-weight: 800; font-size: 1.8rem; margin-bottom: 20px; }
+        .stTextInput > div > div > input {
+            background-color: white !important;
+            color: black !important;
+            border: 1px solid #004578 !important;
+            height: 32px !important;
+        }
+        .stButton > button {
+            background-color: #004578;
+            color: white;
+            font-weight: bold;
+            height: 2.5rem;
+            width: 100%;
+        }
+    </style>
+    """, unsafe_allow_html=True)
+
+    st.markdown('<div style="background-color: #f3f5f7; height: 120vh; width: 100%; position: fixed; top: 0; left: 0; z-index: -1;"></div>', unsafe_allow_html=True)
+    st.write("<br><br><br><br><br><br><br><br>", unsafe_allow_html=True)
+    
+    _, col_login, _ = st.columns([1.6, 1, 1.6])
+    
+    with col_login:
+        st.markdown('<div class="login-container">', unsafe_allow_html=True)
+        if os.path.exists("assets/logo.webp"): 
+            st.image("assets/logo.webp", width=130)
+        
+        st.markdown("<h1 class='login-title'>CYGNUS HUB</h1>", unsafe_allow_html=True)
+        
+        # Usamos nombres de clave únicos para evitar conflictos de cache
+        u = st.text_input("User", key="user_web_final", label_visibility="collapsed", placeholder="Usuario")
+        p = st.text_input("Pass", type="password", key="pass_web_final", label_visibility="collapsed", placeholder="Contraseña")
+        
+        if st.button("INGRESAR"):
+            # Aquí llamamos a la misma función que pasó el test de consola
+            res = login_user(u, p)
+            if res:
+                st.session_state.logged_in = True
+                st.session_state.user_name = res[0]
+                st.rerun()
+            else:
+                st.error("Credenciales incorrectas")
+        st.markdown('</div>', unsafe_allow_html=True)
+
+--- FIN DEL ARCHIVO ---
+
+FILE_PATH: ./hub/main.py
+-------------------------------------------
+import streamlit as st
+import pandas as pd
+import sys
+import os
+import importlib
+from auth import show_login
+
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
+import spider_engine.database as db
+importlib.reload(db)
+
+st.set_page_config(page_title="Cygnus Hub", layout="wide")
+
+st.markdown("<style>header {visibility: hidden;} .stApp {margin-top: -100px !important; background-color: #f3f5f7;}</style>", unsafe_allow_html=True)
+
+if 'logged_in' not in st.session_state:
+    st.session_state.logged_in = False
+if 'lista_procesada' not in st.session_state:
+    st.session_state.lista_procesada = []
+
+if not st.session_state.logged_in:
+    show_login()
+else:
+    with st.sidebar:
+        logo_path = os.path.expanduser("~/ssll/cbh/hub/assets/logo.webp")
+        if os.path.exists(logo_path): st.image(logo_path, width=200)
+        
+        video_url = st.text_input("URL Video")
+        if video_url: st.video(video_url.strip())
+        mensaje = st.text_area("Cuerpo del Mensaje", height=300)
+        uploaded_file = st.file_uploader("Subir Destinatarios", type=["csv", "xlsx"])
+        
+        btn_enviar = st.button("🚀 INICIAR CAMPAÑA", use_container_width=True)
+
+    st.title("CygnusBroadcast")
+    
+    if uploaded_file:
+        # Cargar datos y guardarlos en la sesión para que no se borren al dar clic
+        df = pd.read_csv(uploaded_file) if uploaded_file.name.endswith('.csv') else pd.read_excel(uploaded_file)
+        
+        # Procesar con la Regla de Wilmer
+        lista, l_dups, l_errs = db.save_and_cross_data("Monitor de Campaña", df.to_dict('records'))
+        st.session_state["dups_count"] = len(l_dups)
+        st.session_state["err_count"] = len(l_errs)
+        st.session_state.lista_procesada = lista
+        st.session_state.dups = len(l_dups)
+        errores = len(l_errs)
+        
+        st.subheader("Monitor de Campaña")
+        col1, col2, col3, col4 = st.columns(4)
+        col1.metric("Total", len(df))
+        col2.metric("Duplicados", len(l_dups))
+        col3.metric("Listos", len(lista))
+        col4.metric("Descartados", len(l_errs))
+        
+        cols_mostrar = [c for c in ["Nombre", "Apellido", "Telefono", "telefono secundario", "Motivo"] if c in df.columns]
+        st.dataframe(df[cols_mostrar].astype(str), use_container_width=True, hide_index=True)
+        if l_dups:
+            with st.expander("📁 Ver Detalles de Duplicados"):
+                cols_d = ["Nombre", "Apellido", "Telefono", "telefono secundario"]
+                st.dataframe(pd.DataFrame(l_dups)[[c for c in cols_d if c in pd.DataFrame(l_dups).columns]], hide_index=True)
+        if l_errs:
+            with st.expander("⚠️ Ver Detalles de Descartados (Errores)"):
+                cols_e = ["Nombre", "Apellido", "Telefono", "telefono secundario", "Motivo"]
+                st.dataframe(pd.DataFrame(l_errs)[[c for c in cols_e if c in pd.DataFrame(l_errs).columns]], hide_index=True)
+        if btn_enviar:
+            if not video_url or not mensaje:
+                st.error("❌ Falta video o mensaje.")
+            elif not st.session_state.get("lista_procesada"):
+                st.warning("⚠️ La lista está vacía o todos son duplicados.")
+            else:
+                placeholder = st.empty()
+                # Pasar la lista desde la sesión
+                # Coletilla CygnusBroadcast
+                msg_final = mensaje + "\n\nPara detener estos mensajes, responda: DETENER"
+                db.execute_real_send("Campaña Wilmer", st.session_state.lista_procesada, video_url, msg_final, placeholder)
+    else:
+        st.info("👋 Wilmer, carga un archivo para comenzar.")
+
+
+st.markdown("---")
+st.markdown("<center style='opacity:0.6; font-size: 0.85rem; letter-spacing: 1px;'>© 2025 CygnusBroadcast | Forjado en los laboratorios de <b>CYGNUS ROBOTS & HUMANS, LLC</b></center>", unsafe_allow_html=True)
+
+--- FIN DEL ARCHIVO ---
+
+FILE_PATH: ./requirements.txt
+-------------------------------------------
+streamlit
+pandas
+requests
+mariadb
+python-dotenv
+openpyxl
+
+--- FIN DEL ARCHIVO ---
+
+FILE_PATH: ./negrear.py
+-------------------------------------------
+import sys
+try:
+    # Intentamos importar la librería que usa el motor de CygnusBroadcast
+    import mysql.connector
+    from spider_engine import spider
+
+    print("🚀 Iniciando acción: NEGREADAR...")
+    
+    # 1. API WASender
+    print("📡 Consultando WASender API...")
+    bajas_api = spider.get_bajas()
+    
+    if not bajas_api:
+        print("⚠️ La API no devolvió nada. Revisa si el mensaje DETENER llegó al teléfono.")
+    else:
+        print(f"✅ Recibidos: {bajas_api}")
+
+        # 2. Base de Datos (Usando el host interno del contenedor)
+        conn = mysql.connector.connect(
+            host="cbh_mariadb",
+            user="root",
+            password="cygnus_root",
+            database="cygnus_db"
+        )
+        cur = conn.cursor()
+        
+        nuevos = 0
+        for num in bajas_api:
+            cur.execute("INSERT IGNORE INTO blacklist (numero) VALUES (%s)", (num,))
+            if cur.rowcount > 0:
+                print(f"➕ Negreado: {num}")
+                nuevos += 1
+        
+        conn.commit()
+        cur.close()
+        conn.close()
+        print(f"\n✨ Finalizado. {nuevos} nuevos en la lista negra.")
+
+except Exception as e:
+    print(f"❌ ERROR: {e}")
+
+--- FIN DEL ARCHIVO ---
+
+FILE_PATH: ./wipe.sh
+-------------------------------------------
+#!/bin/bash
+# Script de limpieza y actualización de DB - Cygnus Labs
+echo "🧹 Limpiando datos de prueba en MariaDB..."
+
+docker exec -i cbh_mariadb mariadb -u root -pcygnus_root cygnus_db <<SQL
+SET FOREIGN_KEY_CHECKS = 0;
+TRUNCATE TABLE envios;
+TRUNCATE TABLE destinatarios;
+TRUNCATE TABLE campanas;
+SET FOREIGN_KEY_CHECKS = 1;
+
+-- Asegurar que la tabla destinatarios tenga la columna de última campaña
+ALTER TABLE destinatarios ADD COLUMN IF NOT EXISTS ultima_campana VARCHAR(100);
+SQL
+
+echo "✅ Base de datos lista y en blanco para nuevas pruebas."
+
+--- FIN DEL ARCHIVO ---
+
+FILE_PATH: ./Dockerfile
+-------------------------------------------
+FROM python:3.9-slim
+WORKDIR /app
+RUN apt-get update && apt-get install -y \
+    build-essential \
+    libmariadb-dev \
+    pkg-config \
+    && rm -rf /var/lib/apt/lists/*
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY . .
+# Forzamos el puerto 7501 aquí
+CMD ["streamlit", "run", "hub/main.py", "--server.port=7501", "--server.address=0.0.0.0"]
+
+--- FIN DEL ARCHIVO ---
+
+FILE_PATH: ./fix_main_expander.py
+-------------------------------------------
+path = '/home/nmiuc/ssll/cbh/hub/main.py'
+with open(path, 'r') as f:
+    content = f.read()
+
+# Lógica para contar cuántos son de Lista Negra
+count_logic = """
+            l_blacklist = [e for e in l_errs if e.get("Motivo") == "Lista Negra (DETENER)"]
+            l_otros_errs = [e for e in l_errs if e.get("Motivo") != "Lista Negra (DETENER)"]
+            
+            c1, c2, c3, c4 = st.columns(4)
+            c1.metric("Válidos", len(l_final))
+            c2.metric("Duplicados", len(l_dups))
+            c3.metric("Bajas (Blacklist)", len(l_blacklist))
+            c4.metric("Errores", len(l_otros_errs))
+"""
+
+# Inyectamos los métricos y el nuevo expander
+content = re.sub(r'c1, c2, c3 = st\.columns\(3\).*?c3\.metric\("Errores", len\(l_errs\)\)', count_logic, content, flags=re.DOTALL)
+
+# Añadimos el desplegable de Blacklist antes del de Errores
+expander_blacklist = """
+            if l_blacklist:
+                with st.expander(f"Ver {len(l_blacklist)} números en Lista Negra"):
+                    st.dataframe(pd.DataFrame(l_blacklist).astype(str), hide_index=True)
+            
+            if l_otros_errs:"""
+
+content = content.replace('if l_errs:', expander_blacklist)
+
+with open(path, 'w') as f:
+    f.write(content)
+
+--- FIN DEL ARCHIVO ---
+
+FILE_PATH: ./test_video.py
+-------------------------------------------
+import streamlit as st
+import requests
+
+st.title("🧪 Triple Test de Formatos Multimedia")
+
+url_api = "https://www.wasenderapi.com/api/send-message"
+token = "3242e0a0cb4a33f4e62ef6769c962a664b4a50cefb152aab2784441621d5b3a3"
+
+# Datos de prueba
+tel = "14077458775"
+vid = "https://files.catbox.moe/v1pnfl.mp4"
+headers = {"Authorization": f"Bearer {token}", "Content-Type": "application/json"}
+
+col1, col2, col3 = st.columns(3)
+
+with col1:
+    if st.button("Formato A (media_url)"):
+        payload = {"to": tel, "text": "Prueba Formato A", "media_url": vid}
+        r = requests.post(url_api, headers=headers, json=payload)
+        st.write(r.json())
+
+with col2:
+    if st.button("Formato B (url)"):
+        # Muchas APIs usan 'url' en lugar de 'media_url'
+        payload = {"to": tel, "text": "Prueba Formato B", "url": vid}
+        r = requests.post(url_api, headers=headers, json=payload)
+        st.write(r.json())
+
+with col3:
+    if st.button("Formato C (type: video)"):
+        # Otras requieren especificar el tipo de mensaje
+        payload = {
+            "to": tel,
+            "text": "Prueba Formato C",
+            "media_url": vid,
+            "type": "video"
+        }
+        r = requests.post(url_api, headers=headers, json=payload)
+        st.write(r.json())
+
+--- FIN DEL ARCHIVO ---
+
+FILE_PATH: ./docker-compose.yml
+-------------------------------------------
+services:
+  mariadb:
+    image: mariadb:latest
+    container_name: cbh_mariadb
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: cygnus_root
+      MYSQL_DATABASE: cygnus_db
+    volumes:
+      - ./data/mysql:/var/lib/mysql
+    network_mode: host
+
+  app:
+    build: .
+    container_name: cbh_hub
+    restart: always
+    volumes:
+      - .:/app
+    network_mode: host
+    environment:
+      - DB_HOST=127.0.0.1
+      - DB_NAME=cygnus_db
+      - DB_USER=root
+      - DB_PASSWORD=cygnus_root
+    depends_on:
+      - mariadb
+
+--- FIN DEL ARCHIVO ---
+
+FILE_PATH: ./db_cleaner.py
+-------------------------------------------
+import mariadb
+import os
+import sys
+from dotenv import load_dotenv
+
+load_dotenv()
+
+def clean_database():
+    try:
+        # Usamos las variables de entorno para que Docker sepa a dónde ir
+        conn = mariadb.connect(
+            user=os.getenv("DB_USER", "root"),
+            password=os.getenv("DB_PASSWORD", "cygnus_root"),
+            host=os.getenv("DB_HOST", "cbh_mariadb"), # Nombre del servicio en Docker
+            port=3306,
+            database=os.getenv("DB_NAME", "cygnus_db")
+        )
+        cur = conn.cursor()
+        
+        print("\n⚠️  Iniciando limpieza de base de datos...")
+        
+        # Desactivar chequeo de llaves foráneas para evitar errores de integridad
+        cur.execute("SET FOREIGN_KEY_CHECKS = 0;")
+        
+        tablas = ['envios', 'destinatarios', 'campanas', 'oficinas']
+        for tabla in tablas:
+            try:
+                cur.execute(f"TRUNCATE TABLE {tabla};")
+                print(f"✅ Tabla '{tabla}' vaciada.")
+            except:
+                print(f"ℹ️  La tabla '{tabla}' no existía o ya estaba limpia.")
+        
+        cur.execute("SET FOREIGN_KEY_CHECKS = 1;")
+        
+        conn.commit()
+        print("\n✨ Base de datos impecable. Lista para nuevas pruebas.")
+        
+    except Exception as e:
+        print(f"\n❌ Error de conexión: {e}")
+    finally:
+        if 'conn' in locals():
+            conn.close()
+
+if __name__ == "__main__":
+    confirm = input("¿Confirmas borrar TODO en 'cygnus_db'? (s/n): ")
+    if confirm.lower() == 's':
+        clean_database()
+    else:
+        print("Operación cancelada.")
+
+--- FIN DEL ARCHIVO ---
+
+FILE_PATH: ./db/init.sql
+-------------------------------------------
+CREATE DATABASE IF NOT EXISTS cygnus_db;
+USE cygnus_db;
+
+CREATE TABLE IF NOT EXISTS campanas (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(100) UNIQUE NOT NULL,
+    fecha_creacion TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS destinatarios (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    telefono VARCHAR(20) UNIQUE NOT NULL,
+    nombre VARCHAR(100),
+    oficina VARCHAR(100),
+    ultima_campana VARCHAR(100),
+    fecha_registro TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS envios (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    destinatario_id INT,
+    campana_id INT,
+    estado VARCHAR(20) DEFAULT 'pendiente',
+    fecha_envio TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (destinatario_id) REFERENCES destinatarios(id),
+    FOREIGN KEY (campana_id) REFERENCES campanas(id)
+);
+
+--- FIN DEL ARCHIVO ---
+
+FILE_PATH: ./spider_engine/database.py
+-------------------------------------------
+import mariadb
+import time
+import sys
+import os
+import importlib.util
+import random
+
+def get_db_connection():
+    try:
+        return mariadb.connect(user="root", password="cygnus_root", host="127.0.0.1", port=3306, database="cygnus_db")
+    except: return None
+
+def login_user(u, p):
+    if u == "admin" and p == "cygnus2025": return ("Wilmer",)
+    return None
+
+def save_and_cross_data(campana_nombre, contactos):
+    if contactos and len(contactos) <= 5:
+        return contactos, [], []
+    conn = get_db_connection()
+    if not conn: return contactos, [], []
+    cur = conn.cursor()
+    final_list, dups_list, errs_list, vistos = [], [], [], set()
+    try:
+        cur.execute("SELECT numero FROM reportes")
+        db_nums = {str(row[0]).strip() for row in cur.fetchall()}
+        
+        for c in contactos:
+            p_raw = str(c.get("Telefono", c.get("telefono", ""))).strip()
+            s_raw = str(c.get("telefono secundario", c.get("Telefono Secundario", ""))).strip()
+            fila_valida = False
+            for raw in [p_raw, s_raw]:
+                if not raw or str(raw).lower() == "nan" or raw.strip() == "": continue
+                raw_fix = str(raw).split(".")[0]
+                limpio = "".join(filter(str.isdigit, raw_fix))
+                if len(limpio) >= 10:
+                    if len(limpio) == 10: final = "+1" + limpio
+                    elif len(limpio) == 11 and limpio.startswith("1"): final = "+" + limpio
+                    else: final = limpio
+                    
+                    if final in db_nums or final in vistos:
+                        if c not in dups_list: dups_list.append(c)
+                    else:
+                        vistos.add(final)
+                        nuevo_c = c.copy()
+                        nuevo_c["Telefono"] = final
+                        final_list.append(nuevo_c)
+                        fila_valida = True
+                else:
+                    c_err = c.copy()
+                    c_err["Motivo"] = f"Número incompleto ({raw})"
+                    if c_err not in errs_list: errs_list.append(c_err)
+            
+            if not fila_valida and p_raw.strip() == "" and c not in errs_list:
+                c_err = c.copy()
+                c_err["Motivo"] = "Campo de teléfono vacío"
+                errs_list.append(c_err)
+        conn.close()
+        return final_list, dups_list, errs_list
+    except:
+        if conn: conn.close()
+        return contactos, [], []
+
+def execute_real_send(campana, lista, url_video, mensaje_texto, placeholder):
+    spider_path = "/app/spider_engine/spider.py"
+    if not os.path.exists(spider_path):
+        placeholder.error("❌ Error: No se halló el spider")
+        return
+    spec = importlib.util.spec_from_file_location("spider", spider_path)
+    spider = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(spider)
+    total = len(lista)
+    for i, contacto in enumerate(lista):
+        nombre = contacto.get('Nombre', 'Cliente')
+        numero = str(contacto.get('Telefono', '')).strip()
+        p_nom = str(nombre).split()[0] if nombre and str(nombre).lower() not in ["n/a", "cliente", "nan", ""] else ""
+        s_pers = [f"¡Hola {p_nom}! 👋", f"Qué tal, {p_nom}. 😊", f"Buen día, {p_nom}.", f"Un gusto saludarle, {p_nom}.", f"Estimado/a {p_nom}, espero se encuentre bien.", f"Cordial saludo, {p_nom}.", f"{p_nom}, ¿cómo está?", f"Hola {p_nom}, le escribo por lo siguiente:"]
+        s_gen = ["¡Hola! Buen día. 👋", "Estimado/a, un gusto saludarle.", "Hola, ¿cómo se encuentra hoy?"]
+        saludo = random.choice(s_pers) if p_nom else random.choice(s_gen)
+        msg_final = f"{saludo}\n\n{mensaje_texto}"
+        espera = 8 + random.randint(0, 8)
+        placeholder.warning(f"⏳ Espera humana: {espera}s... ({i+1}/{total})")
+        time.sleep(espera)
+        placeholder.info(f"🚀 Enviando a: {nombre} ({numero})")
+        try:
+            exito, respuesta = spider.main(numero, msg_final, url_video)
+            if exito:
+                conn = get_db_connection()
+                if conn:
+                    cur = conn.cursor()
+                    cur.execute("INSERT INTO reportes (campana, nombre_contacto, numero, fecha_envio, estado) VALUES (%s, %s, %s, NOW(), %s)", (campana, nombre, numero, 'Enviado'))
+                    conn.commit()
+                    conn.close()
+            else: placeholder.error(f"❌ Falló {nombre}: {respuesta}")
+        except Exception as e: placeholder.error(f"💥 Error: {e}")
+    placeholder.success(f"✅ Campaña '{campana}' terminada.")
+
+--- FIN DEL ARCHIVO ---
+
+FILE_PATH: ./spider_engine/__init__.py
+-------------------------------------------
+
+--- FIN DEL ARCHIVO ---
+
+FILE_PATH: ./spider_engine/spider.py
+-------------------------------------------
+import requests
+import json
+
+def main(numero, mensaje, url_video):
+    url_api = "https://www.wasenderapi.com/api/send-message"
+    token = "3242e0a0cb4a33f4e62ef6769c962a664b4a50cefb152aab2784441621d5b3a3"
+    
+    headers = {
+        "Authorization": f"Bearer {token}",
+        "Content-Type": "application/json"
+    }
+    
+    # Limpieza de número tal cual la hace tu app.py operativa
+    num_limpio = "".join(filter(str.isdigit, str(numero)))
+    if len(num_limpio) == 10:
+        final_num = "+1" + num_limpio
+    elif len(num_limpio) == 11 and num_limpio.startswith('1'):
+        final_num = "+" + num_limpio
+    else:
+        final_num = num_limpio # Por si viene con código de otro país
+
+    # PAYLOAD IDÉNTICO AL QUE FUNCIONA
+    payload = {
+        "to": final_num,
+        "videoUrl": url_video.strip(),
+        "text": mensaje
+    }
+    
+    try:
+        # Usamos json=payload y timeout de 30 como en tu app.py
+        r = requests.post(url_api, headers=headers, json=payload, timeout=30)
+        
+        if r.status_code == 200:
+            return True, r.text
+        else:
+            return False, f"Error {r.status_code}: {r.text}"
+    except Exception as e:
+        return False, str(e)
+
+--- FIN DEL ARCHIVO ---
+
+FILE_PATH: ./spider_engine/validator.py
+-------------------------------------------
+import re
+import pandas as pd
+
+def clean_us_phone(phone):
+    if pd.isna(phone) or str(phone).strip().lower() in ['nan', 'none', '']:
+        return None, "Vacio"
+    phone_str = str(phone).split('.')[0]
+    digits = re.sub(r'\D', '', phone_str)
+    if len(digits) == 10: return f"+1{digits}", None
+    elif len(digits) == 11 and digits.startswith('1'): return f"+{digits}", None
+    return None, f"Digitos: {len(digits)}"
+
+def process_file_logic(df):
+    results = {"validos": [], "duplicados": [], "invalidos": []}
+    seen = {}
+    cols = [str(c).lower() for c in df.columns]
+    
+    # Identificar columnas
+    col_tel = df.columns[cols.index(next((c for c in cols if 'tel' in c or 'phone' in c), cols[0]))]
+    col_nom = df.columns[cols.index(next((c for c in cols if 'nom' in c or 'client' in c), cols[0]))]
+    
+    # Verificar si existe una columna de apellido
+    col_ape = None
+    if any('ape' in c or 'last' in c for c in cols):
+        col_ape = df.columns[cols.index(next((c for c in cols if 'ape' in c or 'last' in c)))]
+
+    for _, row in df.iterrows():
+        raw_val = row.get(col_tel, '')
+        phone, error = clean_us_phone(raw_val)
+        
+        nombre = str(row.get(col_nom, 'CLIENTE')).upper()
+        apellido = str(row.get(col_ape, '')) if col_ape else ""
+        
+        # Crear el item con el orden solicitado
+        item = {
+            "Nombre": nombre,
+            "Apellido": apellido.upper(),
+            "Telefono": phone if phone else str(raw_val)
+        }
+        
+        if not phone:
+            item["Motivo"] = error
+            results["invalidos"].append(item)
+        elif phone in seen:
+            item["Original"] = seen[phone]
+            results["duplicados"].append(item)
+        else:
+            seen[phone] = nombre
+            results["validos"].append(item)
+    return results
+
+--- FIN DEL ARCHIVO ---
+
+FILE_PATH: ./reset_db.sh
+-------------------------------------------
+#!/bin/bash
+# Script para limpiar datos de operación del Cygnus Hub sin borrar usuarios
+
+echo "🧹 Iniciando limpieza selectiva de la base de datos..."
+
+docker exec -it cbh_mariadb mariadb -u root -pcygnus_root cygnus_db -e "
+SET FOREIGN_KEY_CHECKS = 0;
+TRUNCATE TABLE envios;
+TRUNCATE TABLE destinatarios;
+TRUNCATE TABLE campanas;
+SET FOREIGN_KEY_CHECKS = 1;
+"
+
+echo "✅ Se han borrado:"
+echo "   - Historial de envíos"
+echo "   - Lista de destinatarios"
+echo "   - Nombres de campañas"
+echo "------------------------------------------------"
+echo "🛡️  TABLA DE USUARIOS PROTEGIDA: Tu acceso sigue activo."
+
+--- FIN DEL ARCHIVO ---
+
+FILE_PATH: ./negrear_final.py
+-------------------------------------------
+import requests
+import mysql.connector
+
+TOKEN = "3242e0a0cb4a33f4e62ef6769c962a664b4a50cefb152aab2784441621d5b3a3"
+# Probamos el endpoint estándar de blacklist para esta API
+URL_BAJAS = "https://www.wasenderapi.com/api/blacklist"
+
+def negrear():
+    print(f"🚀 Iniciando acción NEGREADAR en CygnusBroadcast...")
+    headers = {"Authorization": f"Bearer {TOKEN}"}
+    
+    try:
+        r = requests.get(URL_BAJAS, headers=headers, timeout=15)
+        print(f"📡 Estado API: {r.status_code}")
+        
+        if r.status_code == 200:
+            data = r.json()
+            # La API suele devolver una lista de objetos o números
+            numeros = data if isinstance(data, list) else data.get('data', [])
+            
+            if not numeros:
+                print("⚠️ No hay números nuevos para negrear.")
+                return
+
+            print(f"✅ Se encontraron {len(numeros)} números.")
+            
+            # Conexión a DB
+            conn = mysql.connector.connect(
+                host="cbh_mariadb",
+                user="root",
+                password="cygnus_root",
+                database="cygnus_db"
+            )
+            cur = conn.cursor()
+            
+            for item in numeros:
+                # Extraemos el número (dependiendo de si viene como string o dict)
+                num = item.get('phone') if isinstance(item, dict) else str(item)
+                cur.execute("INSERT IGNORE INTO blacklist (numero) VALUES (%s)", (num,))
+            
+            conn.commit()
+            print(f"✨ ¡Proceso completado! Base de datos actualizada.")
+            cur.close()
+            conn.close()
+        else:
+            print(f"❌ Error API: {r.text}")
+            
+    except Exception as e:
+        print(f"❌ Error: {e}")
+
+if __name__ == "__main__":
+    negrear()
+
+--- FIN DEL ARCHIVO ---
+
+--- FIN DEL ARCHIVO ---
+
+FILE_PATH: ./test_auth.py
+-------------------------------------------
+import sys
+import os
+
+# Añadir la ruta del motor
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), 'spider_engine')))
+
+try:
+    from database import login_user, get_db_connection
+    print("✅ Módulos cargados correctamente.")
+except ImportError as e:
+    print(f"❌ Error al importar módulos: {e}")
+    sys.exit(1)
+
+# Prueba 1: Conexión a MariaDB
+print("\n--- TEST 1: Conexión a Base de Datos ---")
+conn = get_db_connection()
+if conn:
+    print("✅ Conexión exitosa a cbh_mariadb.")
+    conn.close()
+else:
+    print("❌ Fallo total de conexión. ¿Está el contenedor 'cbh_mariadb' corriendo?")
+
+# Prueba 2: Validación de Credenciales
+print("\n--- TEST 2: Validación de Credenciales ---")
+user_test = "admin"
+pass_test = "cygnus2025"
+resultado = login_user(user_test, pass_test)
+
+if resultado:
+    print(f"✅ Login Exitoso. Usuario reconocido: {resultado[0]}")
+else:
+    print(f"❌ Login Fallido. El motor rechazó 'admin' / 'cygnus2025'")
+
+--- FIN DEL ARCHIVO ---
+
+FILE_PATH: ./test_envio_video.py
+-------------------------------------------
+import requests
+import json
+
+def enviar_prueba_video():
+    url_api = "https://www.wasenderapi.com/api/send-message"
+    token = "3242e0a0cb4a33f4e62ef6769c962a664b4a50cefb152aab2784441621d5b3a3"
+    
+    headers = {
+        "Authorization": f"Bearer {token}",
+        "Content-Type": "application/json"
+    }
+    
+    payload = {
+        "to": "14077458775",
+        "text": "Hola Wilmer, esta es una prueba de video desde Cygnus Hub.",
+        "media_url": "https://files.catbox.moe/v1pnfl.mp4"
+    }
+    
+    print(f"🚀 Iniciando envío de video a {payload['to']}...")
+    
+    try:
+        response = requests.post(url_api, headers=headers, json=payload, timeout=60)
+        
+        if response.status_code in [200, 201]:
+            print("✅ ¡Éxito! El servidor de WASender aceptó el envío.")
+            print(f"Respuesta: {response.text}")
+        else:
+            print(f"❌ Error {response.status_code}")
+            print(f"Detalle: {response.text}")
+            
+    except Exception as e:
+        print(f"💥 Falló la conexión: {e}")
+
+if __name__ == "__main__":
+    enviar_prueba_video()
+
+--- FIN DEL ARCHIVO ---
+
+FILE_PATH: ./hub/auth.py
+-------------------------------------------
+import streamlit as st
+import os
+import sys
+
+# Forzar ruta para encontrar el motor
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
+from spider_engine.database import login_user
+
+def show_login():
+    st.markdown("""
+    <style>
+        header {visibility: hidden;}
+        .login-container { text-align: center; max-width: 280px; margin: auto; }
+        .login-title { color: #000000 !important; font-weight: 800; font-size: 1.8rem; margin-bottom: 20px; }
+        .stTextInput > div > div > input {
+            background-color: white !important;
+            color: black !important;
+            border: 1px solid #004578 !important;
+            height: 32px !important;
+        }
+        .stButton > button {
+            background-color: #004578;
+            color: white;
+            font-weight: bold;
+            height: 2.5rem;
+            width: 100%;
+        }
+    </style>
+    """, unsafe_allow_html=True)
+
+    st.markdown('<div style="background-color: #f3f5f7; height: 120vh; width: 100%; position: fixed; top: 0; left: 0; z-index: -1;"></div>', unsafe_allow_html=True)
+    st.write("<br><br><br><br><br><br><br><br>", unsafe_allow_html=True)
+    
+    _, col_login, _ = st.columns([1.6, 1, 1.6])
+    
+    with col_login:
+        st.markdown('<div class="login-container">', unsafe_allow_html=True)
+        if os.path.exists("assets/logo.webp"): 
+            st.image("assets/logo.webp", width=130)
+        
+        st.markdown("<h1 class='login-title'>CYGNUS HUB</h1>", unsafe_allow_html=True)
+        
+        # Usamos nombres de clave únicos para evitar conflictos de cache
+        u = st.text_input("User", key="user_web_final", label_visibility="collapsed", placeholder="Usuario")
+        p = st.text_input("Pass", type="password", key="pass_web_final", label_visibility="collapsed", placeholder="Contraseña")
+        
+        if st.button("INGRESAR"):
+            # Aquí llamamos a la misma función que pasó el test de consola
+            res = login_user(u, p)
+            if res:
+                st.session_state.logged_in = True
+                st.session_state.user_name = res[0]
+                st.rerun()
+            else:
+                st.error("Credenciales incorrectas")
+        st.markdown('</div>', unsafe_allow_html=True)
+
+--- FIN DEL ARCHIVO ---
+
+FILE_PATH: ./hub/main.py
+-------------------------------------------
+import streamlit as st
+import pandas as pd
+import sys
+import os
+import importlib
+from auth import show_login
+
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
+import spider_engine.database as db
+importlib.reload(db)
+
+st.set_page_config(page_title="Cygnus Hub", layout="wide")
+
+st.markdown("<style>header {visibility: hidden;} .stApp {margin-top: -100px !important; background-color: #f3f5f7;}</style>", unsafe_allow_html=True)
+
+if 'logged_in' not in st.session_state:
+    st.session_state.logged_in = False
+if 'lista_procesada' not in st.session_state:
+    st.session_state.lista_procesada = []
+
+if not st.session_state.logged_in:
+    show_login()
+else:
+    with st.sidebar:
+        logo_path = os.path.expanduser("~/ssll/cbh/hub/assets/logo.webp")
+        if os.path.exists(logo_path): st.image(logo_path, width=200)
+        
+        st.markdown("---")
+        menu = st.radio("MENÚ PRINCIPAL", ["Lanzar Campaña", "Configuración"], index=0)
+        st.markdown("---")
+        
+        if menu == "Lanzar Campaña":
+            # Cargamos las cuentas para el selector del emisor
+            cuentas = db.get_all_accounts()
+            tel_sel = st.selectbox("📱 Seleccionar Número Emisor", cuentas if cuentas else ["No hay cuentas"])
+            
+            video_url = st.text_input("URL Video")
+            if video_url: st.video(video_url.strip())
+            mensaje = st.text_area("Cuerpo del Mensaje", height=300)
+            uploaded_file = st.file_uploader("Subir Destinatarios", type=["csv", "xlsx"])
+            btn_enviar = st.button("🚀 INICIAR CAMPAÑA", use_container_width=True)
+
+    if menu == "Lanzar Campaña":
+        st.title("Panel de Control CygnusBroadcast")
+        if uploaded_file:
+            df = pd.read_csv(uploaded_file) if uploaded_file.name.endswith('.csv') else pd.read_excel(uploaded_file)
+            lista, l_dups, l_errs = db.save_and_cross_data("Monitor de Campaña", df.to_dict('records'))
+            st.session_state.lista_procesada = lista
+            st.subheader("Monitor de Campaña")
+            col1, col2, col3, col4 = st.columns(4)
+            col1.metric("Total", len(df))
+            col2.metric("Duplicados", len(l_dups))
+            col3.metric("Listos", len(lista))
+            col4.metric("Descartados", len(l_errs))
+            
+            cols_mostrar = [c for c in ["Nombre", "Apellido", "Telefono", "Motivo"] if c in df.columns]
+            st.dataframe(df[cols_mostrar].astype(str), use_container_width=True, hide_index=True)
+            
+            if btn_enviar:
+                if not video_url or not mensaje:
+                    st.error("❌ Falta video o mensaje.")
+                elif tel_sel == "No hay cuentas":
+                    st.error("❌ Debes configurar una cuenta primero.")
+                else:
+                    placeholder = st.empty()
+                    msg_final = mensaje + "\n\nPara detener estos mensajes, responda: DETENER"
+                    # Ahora tel_sel está correctamente definido y se pasa a la base de datos
+                    db.execute_real_send("Campaña Wilmer", st.session_state.lista_procesada, video_url, msg_final, placeholder, tel_sel)
+        else:
+            st.info("👋 Wilmer, carga un archivo para comenzar.")
+
+    elif menu == "Configuración":
+        st.title("Configuración del Sistema")
+        tab_bajas, tab_api = st.tabs(["Gestión de Exclusiones", "Credenciales y API"])
+        
+        with tab_bajas:
+            st.subheader("Lista de Números Excluidos")
+            try:
+                conn = db.get_db_connection()
+                if conn:
+                    df_bl = pd.read_sql("SELECT numero, fecha_baja FROM blacklist ORDER BY fecha_baja DESC", conn)
+                    conn.close()
+                    if not df_bl.empty:
+                        df_bl["Seleccionar"] = False
+                        df_bl = df_bl[["Seleccionar", "numero", "fecha_baja"]]
+                        edited_df = st.data_editor(df_bl, hide_index=True, use_container_width=True)
+                        
+                        if st.button("🔄 Reincorporar Seleccionados"):
+                            seleccionados = edited_df[edited_df["Seleccionar"] == True]["numero"].tolist()
+                            if seleccionados:
+                                if db.delete_from_blacklist(seleccionados):
+                                    st.success(f"✅ {len(seleccionados)} números reincorporados exitosamente.")
+                                    st.rerun()
+                                else:
+                                    st.error("❌ Error al intentar eliminar de la lista.")
+                            else:
+                                st.warning("⚠️ Por favor, selecciona al menos un número.")
+
+                    else: st.info("No hay exclusiones registradas.")
+            except Exception as e: st.error(f"Error: {e}")
+
+        with tab_api:
+            st.subheader("🛡️ Gestión de Cuentas Wasender")
+            conn = db.get_db_connection()
+            df_acc = pd.read_sql("SELECT phone_num, api_key, session_id FROM system_accounts", conn)
+            conn.close()
+            
+            opciones = ["Seleccione..."] + df_acc['phone_num'].tolist() if not df_acc.empty else ["Seleccione..."]
+            tel_config = st.selectbox("📞 Seleccionar Cuenta para editar:", opciones)
+            
+            if tel_config != "Seleccione...":
+                row = df_acc[df_acc['phone_num'] == tel_config].iloc[0]
+                st.info(f"**Cuenta activa:** {tel_config}")
+
+            st.markdown("---")
+            with st.expander("➕ AGREGAR / ACTUALIZAR CUENTA"):
+                n_tel = st.text_input("Número (+...)")
+                n_key = st.text_input("API Key", type="password")
+                n_sid = st.text_input("ID Sesión (Opcional, se genera sid_numero si queda vacío)", value="")
+                if st.button("🚀 Guardar Configuración"):
+                    if n_tel and n_key:
+                        db.save_account_config(n_tel, n_key, n_sid)
+                        st.success("✅ Cuenta guardada correctamente.")
+                        st.rerun()
+
+st.markdown("<center style='opacity:0.6; font-size: 0.85rem;'>© 2025 Cygnus, Robots & Humans, LLC</center>", unsafe_allow_html=True)
+
+--- FIN DEL ARCHIVO ---
+
+FILE_PATH: ./requirements.txt
+-------------------------------------------
+streamlit
+pandas
+requests
+mariadb
+python-dotenv
+openpyxl
+
+--- FIN DEL ARCHIVO ---
+
+FILE_PATH: ./diagnostico_final_api.py
+-------------------------------------------
+import mariadb
+import requests
+
+def diagnosticar():
+    try:
+        conn = mariadb.connect(user="root", password="cygnus_root", host="127.0.0.1", port=3306, database="cygnus_db")
+        cur = conn.cursor()
+        cur.execute("SELECT api_token FROM cuentas_config WHERE nombre_cuenta = 'Principal'")
+        res = cur.fetchone()
+        conn.close()
+        if not res: return
+        token = res[0]
+
+        headers = {"Authorization": f"Bearer {token}"}
+        
+        # Estas rutas son las más probables según documentación de gateways similares
+        rutas_finales = [
+            "https://www.wasenderapi.com/api/blacklist",
+            "https://www.wasenderapi.com/api/messages/received",
+            "https://www.wasenderapi.com/api/v1/messages?type=inbound",
+            "https://www.wasenderapi.com/api/v1/receive-message"
+        ]
+
+        for url in rutas_finales:
+            print(f"📡 Probando ruta: {url}")
+            r = requests.get(url, headers=headers, timeout=10)
+            if r.status_code == 200:
+                print(f"✅ ¡ÉXITO ENCONTRADO!")
+                print(f"📦 Respuesta: {r.text[:250]}")
+                return
+            else:
+                print(f"❌ Falló (Status {r.status_code})")
+
+    except Exception as e:
+        print(f"💥 Error: {e}")
+
+if __name__ == "__main__":
+    diagnosticar()
+
+--- FIN DEL ARCHIVO ---
+
+FILE_PATH: ./corregir_emisor_automatico.sh
+-------------------------------------------
+#!/bin/bash
+# Rutas
+MAIN_FILE="/home/nmiuc/ssll/cbh/hub/main.py"
+DB_FILE="/home/nmiuc/ssll/cbh/spider_engine/database.py"
+
+# 1. Backups
+cp "$MAIN_FILE" "${MAIN_FILE}.bak3"
+cp "$DB_FILE" "${DB_FILE}.bak3"
+echo "✅ Backups creados (.bak3)"
+
+# 2. Agregar función 'get_all_accounts' a database.py (después de get_account_config)
+# Buscamos el final de la función get_account_config para insertar la nueva
+sed -i '/return config/a \\ndef get_all_accounts():\n    conn = get_db_connection()\n    if not conn: return []\n    cur = conn.cursor()\n    try:\n        cur.execute("SELECT phone_num FROM system_accounts")\n        return [row[0] for row in cur.fetchall()]\n    except: return []\n    finally: conn.close()' "$DB_FILE"
+
+# 3. Modificar main.py para definir 'tel_sel' mediante un selector en la barra lateral
+# Insertamos el selector justo después de 'if menu == "Lanzar Campaña":'
+sed -i '/if menu == "Lanzar Campaña":/a \            cuentas = db.get_all_accounts()\n            tel_sel = st.selectbox("📱 Seleccionar Número Emisor", cuentas if cuentas else ["No hay cuentas configuradas"])' "$MAIN_FILE"
+
+echo "🚀 Interfaz actualizada. Ahora puedes elegir el emisor y el ID será automático."
+
+--- FIN DEL ARCHIVO ---
+
+FILE_PATH: ./test_directo_wilmer.py
+-------------------------------------------
+import sys
+import os
+
+# Asegurar que Python encuentre tu spider
+sys.path.append('/home/nmiuc/ssll/cbh')
+from spider_engine import spider
+
+def enviar_a_wilmer():
+    # --- DATOS DE TU PRUEBA ---
+    mi_numero = "14077458775" 
+    mensaje = "¡Hola Wilmer! Soy Lucy. Si recibes esto, el sistema Cygnus ya está enviando mensajes correctamente."
+    video = "https://files.catbox.moe/v1pnfl.mp4"
+    
+    # Estos deben ser tus datos reales de Wasender
+    token = "3242e0a0cb4a33f4e62ef6769c962a664b4a50cefb152aab2784441621d5b3a3"
+    session = "sid_17572876271" # Asegúrate de que esta sesión esté 'Connected' en tu panel
+    
+    print(f"🚀 Disparando mensaje de prueba a tu número: {mi_numero}...")
+    
+    try:
+        exito, respuesta = spider.main(mi_numero, mensaje, video, token, session)
+        
+        if exito:
+            print(f"✅ ¡ENVIADO CON ÉXITO!")
+            print(f"📱 Revisa tu WhatsApp en unos segundos.")
+            print(f"Respuesta API: {respuesta}")
+        else:
+            print(f"❌ LA API RECHAZÓ EL ENVÍO.")
+            print(f"Motivo: {respuesta}")
+            
+    except Exception as e:
+        print(f"💥 ERROR DE CÓDIGO: {e}")
+
+if __name__ == "__main__":
+    enviar_a_wilmer()
+
+--- FIN DEL ARCHIVO ---
+
+FILE_PATH: ./fijar_sistema_cygnus.sh
+-------------------------------------------
+#!/bin/bash
+# Ruta del archivo
+DB_FILE="/home/nmiuc/ssll/cbh/spider_engine/database.py"
+
+# 1. Backup de seguridad obligatorio
+cp "$DB_FILE" "${DB_FILE}.bak"
+echo "✅ Backup creado: database.py.bak"
+
+# 2. Reconstrucción limpia del archivo (Indentación de 4 espacios exacta)
+cat << 'INNER_EOF' > "$DB_FILE"
+import mariadb
+import time
+import sys
+import os
+import importlib.util
+import random
+
+def get_db_connection():
+    try:
+        # 127.0.0.1 es correcto por network_mode: host detectado
+        return mariadb.connect(
+            user="root", 
+            password="cygnus_root", 
+            host="127.0.0.1", 
+            port=3306, 
+            database="cygnus_db"
+        )
+    except:
+        return None
+
+def login_user(u, p):
+    if u == "admin" and p == "cygnus2025": return ("Wilmer",)
+    return None
+
+def get_account_config(phone_num):
+    conn = get_db_connection()
+    if not conn: return {}
+    cur = conn.cursor()
+    config = {}
+    try:
+        cur.execute("CREATE TABLE IF NOT EXISTS system_accounts (phone_num VARCHAR(20) PRIMARY KEY, api_key TEXT, session_id TEXT)")
+        cur.execute("SELECT api_key, session_id FROM system_accounts WHERE phone_num = %s", (phone_num,))
+        row = cur.fetchone()
+        if row: config = {'api_key': row[0], 'session_id': row[1]}
+    except: pass
+    finally:
+        if conn: conn.close()
+    return config
+
+def get_all_accounts():
+    conn = get_db_connection()
+    if not conn: return []
+    cur = conn.cursor()
+    try:
+        cur.execute("SELECT phone_num FROM system_accounts")
+        return [row[0] for row in cur.fetchall()]
+    except: return []
+    finally:
+        if conn: conn.close()
+
+def save_account_config(phone_num, api_key, session_id):
+    conn = get_db_connection()
+    if not conn: return False
+    if not session_id or not str(session_id).strip():
+        limpio = "".join(filter(str.isdigit, str(phone_num)))
+        session_id = f"sid_{limpio}"
+    cur = conn.cursor()
+    try:
+        cur.execute("""
+            INSERT INTO system_accounts (phone_num, api_key, session_id) 
+            VALUES (%s, %s, %s) 
+            ON DUPLICATE KEY UPDATE api_key=%s, session_id=%s
+        """, (phone_num, api_key, session_id, api_key, session_id))
+        conn.commit()
+        return True
+    except: return False
+    finally:
+        if conn: conn.close()
+
+def save_and_cross_data(campana_nombre, contactos):
+    conn = get_db_connection()
+    if not conn: return contactos, [], []
+    cur = conn.cursor()
+    final_list, dups_list, errs_list, vistos = [], [], [], set()
+    try:
+        cur.execute("CREATE TABLE IF NOT EXISTS reportes (id INT AUTO_INCREMENT PRIMARY KEY, campana VARCHAR(100), nombre_contacto VARCHAR(100), numero VARCHAR(20), fecha_envio DATETIME, estado VARCHAR(20))")
+        cur.execute("SELECT numero FROM reportes")
+        db_nums = {str(row[0]).strip() for row in cur.fetchall()}
+        for c in contactos:
+            p_raw = str(c.get("Telefono", c.get("telefono", ""))).strip()
+            limpio = "".join(filter(str.isdigit, p_raw))
+            if len(limpio) >= 10:
+                final = "+1" + limpio if len(limpio) == 10 else ("+" + limpio if limpio.startswith("1") else limpio)
+                if final in db_nums or final in vistos:
+                    dups_list.append(c)
+                else:
+                    vistos.add(final)
+                    nuevo_c = c.copy()
+                    nuevo_c["Telefono"] = final
+                    final_list.append(nuevo_c)
+        return final_list, dups_list, errs_list
+    except: return contactos, [], []
+    finally:
+        if conn: conn.close()
+
+def execute_real_send(campana, lista, url_video, mensaje_texto, placeholder, sender_num):
+    spider_path = "/app/spider_engine/spider.py"
+    if not os.path.exists(spider_path):
+        placeholder.error("❌ Error: No se halló el spider")
+        return
+    spec = importlib.util.spec_from_file_location("spider", spider_path)
+    spider = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(spider)
+    
+    acc_cfg = get_account_config(sender_num)
+    t_dyn = acc_cfg.get("api_key", "")
+    s_dyn = acc_cfg.get("session_id", f"sid_{str(sender_num).replace('+', '').strip()}")
+
+    if not t_dyn:
+        placeholder.error(f"❌ Error: El número {sender_num} no tiene API Key configurada.")
+        return
+
+    for i, contacto in enumerate(lista):
+        nombre = contacto.get('Nombre', 'Cliente')
+        numero = contacto.get('Telefono', '')
+        msg_final = f"Hola!\n\n{mensaje_texto}"
+        time.sleep(8 + random.randint(0, 8))
+        try:
+            # Sincronización: Enviamos los 5 argumentos que el spider espera
+            exito, respuesta = spider.main(numero, msg_final, url_video, t_dyn, s_dyn)
+            if exito:
+                conn = get_db_connection()
+                if conn:
+                    cur = conn.cursor()
+                    cur.execute("INSERT INTO reportes (campana, nombre_contacto, numero, fecha_envio, estado) VALUES (%s, %s, %s, NOW(), %s)", (campana, nombre, numero, 'Enviado'))
+                    conn.commit()
+                    conn.close()
+            else:
+                placeholder.error(f"❌ Error API en {numero}: {respuesta}")
+        except Exception as e:
+            placeholder.error(f"💥 Fallo crítico en {numero}: {e}")
+    placeholder.success(f"✅ Campaña '{campana}' terminada.")
+INNER_EOF
+
+echo "🚀 Sistema restaurado. Indentación corregida y motor sincronizado con 5 parámetros."
+
+--- FIN DEL ARCHIVO ---
+
+FILE_PATH: ./fix_database_final.sh
+-------------------------------------------
+#!/bin/bash
+# Ruta del archivo
+DB_FILE="/home/nmiuc/ssll/cbh/spider_engine/database.py"
+
+# 1. Crear backup de seguridad (Protocolo Wilmer)
+cp "$DB_FILE" "${DB_FILE}.bak_final"
+echo "✅ Backup creado: database.py.bak_final"
+
+# 2. Reescribir el archivo con la estructura corregida y limpia
+cat << 'INNER_EOF' > "$DB_FILE"
+import mariadb
+import time
+import sys
+import os
+import importlib.util
+import random
+
+def get_db_connection():
+    try:
+        # Usamos 127.0.0.1 debido al network_mode: host detectado en audit_report
+        return mariadb.connect(
+            user="root", 
+            password="cygnus_root", 
+            host="127.0.0.1", 
+            port=3306, 
+            database="cygnus_db"
+        )
+    except:
+        return None
+
+def login_user(u, p):
+    if u == "admin" and p == "cygnus2025": return ("Wilmer",)
+    return None
+
+def get_system_config():
+    conn = get_db_connection()
+    if not conn: return {}
+    cur = conn.cursor()
+    config = {}
+    try:
+        cur.execute("CREATE TABLE IF NOT EXISTS system_config (clave VARCHAR(50) PRIMARY KEY, valor TEXT)")
+        cur.execute("SELECT clave, valor FROM system_config")
+        for k, v in cur.fetchall(): config[k] = v
+    except: pass
+    finally:
+        if conn: conn.close()
+    return config
+
+def get_account_config(phone_num):
+    conn = get_db_connection()
+    if not conn: return {}
+    cur = conn.cursor()
+    config = {}
+    try:
+        cur.execute("CREATE TABLE IF NOT EXISTS system_accounts (phone_num VARCHAR(20) PRIMARY KEY, api_key TEXT, session_id TEXT)")
+        cur.execute("SELECT api_key, session_id FROM system_accounts WHERE phone_num = %s", (phone_num,))
+        row = cur.fetchone()
+        if row: config = {'api_key': row[0], 'session_id': row[1]}
+    except: pass
+    finally:
+        if conn: conn.close()
+    return config
+
+def get_all_accounts():
+    conn = get_db_connection()
+    if not conn: return []
+    cur = conn.cursor()
+    try:
+        cur.execute("SELECT phone_num FROM system_accounts")
+        return [row[0] for row in cur.fetchall()]
+    except: return []
+    finally:
+        if conn: conn.close()
+
+def save_account_config(phone_num, api_key, session_id):
+    conn = get_db_connection()
+    if not conn: return False
+    
+    # Generación automática de session_id si viene vacío
+    if not session_id or not str(session_id).strip():
+        limpio = "".join(filter(str.isdigit, str(phone_num)))
+        session_id = f"sid_{limpio}"
+        
+    cur = conn.cursor()
+    try:
+        cur.execute("""
+            INSERT INTO system_accounts (phone_num, api_key, session_id) 
+            VALUES (%s, %s, %s) 
+            ON DUPLICATE KEY UPDATE api_key=%s, session_id=%s
+        """, (phone_num, api_key, session_id, api_key, session_id))
+        conn.commit()
+        return True
+    except: return False
+    finally:
+        if conn: conn.close()
+
+def save_and_cross_data(campana_nombre, contactos):
+    if contactos and len(contactos) <= 5:
+        return contactos, [], []
+    conn = get_db_connection()
+    if not conn: return contactos, [], []
+    cur = conn.cursor()
+    final_list, dups_list, errs_list, vistos = [], [], [], set()
+    try:
+        cur.execute("SELECT numero FROM reportes")
+        db_nums = {str(row[0]).strip() for row in cur.fetchall()}
+        for c in contactos:
+            p_raw = str(c.get("Telefono", c.get("telefono", ""))).strip()
+            limpio = "".join(filter(str.isdigit, p_raw))
+            if len(limpio) >= 10:
+                final = "+1" + limpio if len(limpio) == 10 else ("+" + limpio if limpio.startswith("1") else limpio)
+                if final in db_nums or final in vistos:
+                    dups_list.append(c)
+                else:
+                    vistos.add(final)
+                    nuevo_c = c.copy()
+                    nuevo_c["Telefono"] = final
+                    final_list.append(nuevo_c)
+        return final_list, dups_list, errs_list
+    except:
+        return contactos, [], []
+    finally:
+        if conn: conn.close()
+
+def execute_real_send(campana, lista, url_video, mensaje_texto, placeholder, sender_num):
+    spider_path = "/app/spider_engine/spider.py"
+    if not os.path.exists(spider_path):
+        placeholder.error("Error: No se halló el spider")
+        return
+    spec = importlib.util.spec_from_file_location("spider", spider_path)
+    spider = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(spider)
+    
+    acc_cfg = get_account_config(sender_num)
+    t_dyn = acc_cfg.get("api_key", "")
+    s_dyn = acc_cfg.get("session_id") if acc_cfg.get("session_id") else f"sid_{str(sender_num).replace('+', '').strip()}"
+    
+    for i, contacto in enumerate(lista):
+        nombre = contacto.get('Nombre', 'Cliente')
+        numero = contacto.get('Telefono', '')
+        msg_final = f"Hola!\n\n{mensaje_texto}"
+        time.sleep(8 + random.randint(0, 8))
+        try:
+            exito, respuesta = spider.main(numero, msg_final, url_video, t_dyn, s_dyn)
+            if exito:
+                conn = get_db_connection()
+                if conn:
+                    cur = conn.cursor()
+                    cur.execute("INSERT INTO reportes (campana, nombre_contacto, numero, fecha_envio, estado) VALUES (%s, %s, %s, NOW(), %s)", (campana, nombre, numero, 'Enviado'))
+                    conn.commit()
+                    conn.close()
+        except: pass
+    placeholder.success(f"Campaña '{campana}' terminada.")
+INNER_EOF
+
+echo "🚀 database.py reconstruido con éxito. Indentación corregida al 100%."
+
+--- FIN DEL ARCHIVO ---
+
+FILE_PATH: ./test_api_oficial.py
+-------------------------------------------
+import mariadb
+import requests
+
+def probar_api_oficial():
+    try:
+        # 1. Obtener Token
+        conn = mariadb.connect(user="root", password="cygnus_root", host="127.0.0.1", port=3306, database="cygnus_db")
+        cur = conn.cursor()
+        cur.execute("SELECT api_token FROM cuentas_config WHERE nombre_cuenta = 'Principal'")
+        token = cur.fetchone()[0]
+        conn.close()
+
+        headers = {"Authorization": f"Bearer {token}", "Accept": "application/json"}
+
+        # 2. PASO CLAVE: Obtener el ID de la Sesión
+        print("🔍 Buscando sesiones activas...")
+        r_sessions = requests.get("https://wasenderapi.com/api/whatsapp-sessions", headers=headers)
+        
+        if r_sessions.status_code == 200:
+            sesiones = r_sessions.json()
+            if not sesiones:
+                print("❌ No hay sesiones vinculadas en este Token.")
+                return
+            
+            # Usamos el ID de la primera sesión encontrada
+            session_id = sesiones[0]['id'] 
+            print(f"✅ Sesión encontrada ID: {session_id}")
+
+            # 3. Intentar leer logs de mensajes recibidos
+            url_logs = f"https://wasenderapi.com/api/whatsapp-sessions/{session_id}/message-logs"
+            print(f"📥 Leyendo logs en: {url_logs}")
+            r_logs = requests.get(url_logs, headers=headers)
+            
+            if r_logs.status_code == 200:
+                print("✅ ¡LOGS RECUPERADOS!")
+                print(r_logs.text[:500]) # Ver los primeros mensajes
+            else:
+                print(f"❌ Error al leer logs: {r_logs.status_code}")
+        else:
+            print(f"❌ Error al buscar sesiones: {r_sessions.status_code}")
+
+    except Exception as e:
+        print(f"💥 Error: {e}")
+
+if __name__ == "__main__":
+    probar_api_oficial()
+
+--- FIN DEL ARCHIVO ---
+
+FILE_PATH: ./negrear.py
+-------------------------------------------
+import sys
+try:
+    # Intentamos importar la librería que usa el motor de CygnusBroadcast
+    import mysql.connector
+    from spider_engine import spider
+
+    print("🚀 Iniciando acción: NEGREADAR...")
+    
+    # 1. API WASender
+    print("📡 Consultando WASender API...")
+    bajas_api = spider.get_bajas()
+    
+    if not bajas_api:
+        print("⚠️ La API no devolvió nada. Revisa si el mensaje DETENER llegó al teléfono.")
+    else:
+        print(f"✅ Recibidos: {bajas_api}")
+
+        # 2. Base de Datos (Usando el host interno del contenedor)
+        conn = mysql.connector.connect(
+            host="cbh_mariadb",
+            user="root",
+            password="cygnus_root",
+            database="cygnus_db"
+        )
+        cur = conn.cursor()
+        
+        nuevos = 0
+        for num in bajas_api:
+            cur.execute("INSERT IGNORE INTO blacklist (numero) VALUES (%s)", (num,))
+            if cur.rowcount > 0:
+                print(f"➕ Negreado: {num}")
+                nuevos += 1
+        
+        conn.commit()
+        cur.close()
+        conn.close()
+        print(f"\n✨ Finalizado. {nuevos} nuevos en la lista negra.")
+
+except Exception as e:
+    print(f"❌ ERROR: {e}")
+
+--- FIN DEL ARCHIVO ---
+
+FILE_PATH: ./wipe.sh
+-------------------------------------------
+#!/bin/bash
+# Script de limpieza y actualización de DB - Cygnus Labs
+echo "🧹 Limpiando datos de prueba en MariaDB..."
+
+docker exec -i cbh_mariadb mariadb -u root -pcygnus_root cygnus_db <<SQL
+SET FOREIGN_KEY_CHECKS = 0;
+TRUNCATE TABLE envios;
+TRUNCATE TABLE destinatarios;
+TRUNCATE TABLE campanas;
+SET FOREIGN_KEY_CHECKS = 1;
+
+-- Asegurar que la tabla destinatarios tenga la columna de última campaña
+ALTER TABLE destinatarios ADD COLUMN IF NOT EXISTS ultima_campana VARCHAR(100);
+SQL
+
+echo "✅ Base de datos lista y en blanco para nuevas pruebas."
+
+--- FIN DEL ARCHIVO ---
+
+FILE_PATH: ./corregir_y_auditar.sh
+-------------------------------------------
+#!/bin/bash
+# Archivo de base de datos
+DB_FILE="/home/nmiuc/ssll/cbh/spider_engine/database.py"
+
+# 1. Backup de seguridad
+cp "$DB_FILE" "${DB_FILE}.bak_audit"
+echo "✅ Backup creado: database.py.bak_audit"
+
+# 2. Modificación quirúrgica para mostrar errores reales
+# Reemplazamos el 'pass' por un mensaje de error en pantalla
+sed -i 's/except Exception as e: pass/except Exception as e: placeholder.error(f"💥 Error crítico en {numero}: {e}")/' "$DB_FILE"
+
+# Insertamos la lógica para mostrar el error de la API si 'exito' es False
+# Buscamos el final del bloque del commit de base de datos e insertamos el else
+sed -i '/conn.close()/a \            else:\n                placeholder.error(f"❌ API Error en {numero}: {respuesta}")' "$DB_FILE"
+
+echo "🚀 Sincronización completada. Ahora los errores son visibles en el Panel."
+
+--- FIN DEL ARCHIVO ---
+
+FILE_PATH: ./reparar_sistema.sh
+-------------------------------------------
+#!/bin/bash
+DB_FILE="/home/nmiuc/ssll/cbh/spider_engine/database.py"
+
+# 1. Crear Backup
+cp "$DB_FILE" "${DB_FILE}.bak"
+echo "✅ Backup creado: database.py.bak"
+
+# 2. Eliminar la función get_all_accounts duplicada (líneas 65 a 72)
+sed -i '65,72d' "$DB_FILE"
+
+# 3. Inyectar lógica de ID automático en save_account_config
+# Buscamos la línea de definición y añadimos la lógica justo debajo
+sed -i '/def save_account_config(phone_num, api_key, session_id):/a \    if not session_id or not str(session_id).strip():\n        limpio = "".join(filter(str.isdigit, str(phone_num)))\n        session_id = f"sid_{limpio}"' "$DB_FILE"
+
+echo "🚀 database.py corregido con ID automático y sin duplicados."
+
+--- FIN DEL ARCHIVO ---
+
+FILE_PATH: ./fix_and_professionalize.py
+-------------------------------------------
+import os
+import sys
+
+db_path = "/home/nmiuc/ssll/cbh/spider_engine/database.py"
+main_path = "/home/nmiuc/ssll/cbh/hub/main.py"
+
+# 1. Backups preventivos
+os.system(f"cp {db_path} {db_path}.bak")
+os.system(f"cp {main_path} {main_path}.bak")
+
+# 2. Migración interna de datos
+sys.path.append("/home/nmiuc/ssll/cbh")
+import spider_engine.database as db
+
+# Definir tus 3 números reales (Edita aquí si necesitas otros)
+mis_numeros = ["+13054508499", "+17865551234", "+17869998877"]
+
+try:
+    # Rescatar llave vieja de la tabla system_config
+    old_cfg = db.get_system_config()
+    old_key = old_cfg.get('api_key', '')
+    if old_key:
+        db.save_account_config(mis_numeros[0], old_key, "w_latino_001")
+        print(f"✅ Datos migrados al número {mis_numeros[0]}")
+except Exception as e:
+    print(f"Nota: {e}")
+
+# 3. Modificar main.py para mostrar números reales y enmascaramiento
+with open(main_path, "r") as f:
+    lines = f.readlines()
+
+new_content = []
+skip = False
+ui_block = f"""            # Definición de tus 3 números reales
+            opciones_telefonos = ["Seleccione un emisor...", "{mis_numeros[0]}", "{mis_numeros[1]}", "{mis_numeros[2]}"]
+            tel_seleccionado = st.selectbox("Número Emisor (Configuración Actual):", opciones_telefonos)
+            
+            if tel_seleccionado != "Seleccione un emisor...":
+                acc_cfg = db.get_account_config(tel_seleccionado)
+                key_actual = acc_cfg.get('api_key', '')
+                
+                # Función de enmascaramiento profesional
+                def enmascarar(k):
+                    if not k or len(k) < 10: return "No configurada"
+                    return f"{{k[:4]}}****{{k[-4:]}}"
+                
+                st.text(f"Clave actual vinculada: {{enmascarar(key_actual)}}")
+                
+                nueva_key = st.text_input("Nueva API Key", type="password", help="Ingrese la clave para actualizar este número")
+                id_sesion = st.text_input("ID de Sesión", value=acc_cfg.get('session_id', 'w_latino_001'))
+                
+                if st.button("Guardar Cambios de Cuenta", use_container_width=True):
+                    final_key = nueva_key if nueva_key else key_actual
+                    if db.save_account_config(tel_seleccionado, final_key, id_sesion):
+                        st.success(f"Configuración para {{tel_seleccionado}} guardada.")
+                        st.rerun()
+"""
+
+for line in lines:
+    if 'with tab_api:' in line:
+        new_content.append(line)
+        new_content.append(ui_block)
+        skip = True
+        continue
+    if skip:
+        if 'st.markdown("---")' in line:
+            skip = False
+            new_content.append(line)
+        continue
+    new_content.append(line)
+
+with open(main_path, "w") as f:
+    f.writelines(new_content)
+
+print("✅ Interfaz profesionalizada y números vinculados.")
+
+--- FIN DEL ARCHIVO ---
+
+FILE_PATH: ./test_envio_puro.py
+-------------------------------------------
+import sys
+import os
+
+# Añadimos la ruta para encontrar el spider
+sys.path.append('/home/nmiuc/ssll/cbh')
+from spider_engine import spider
+
+def prueba_minima():
+    # --- CONFIGURACIÓN DE PRUEBA ---
+    # Coloca aquí tus datos reales para la prueba
+    numero_destino = "17572876271" 
+    mensaje = "Prueba de conexión Cygnus"
+    video = "https://files.catbox.moe/v1pnfl.mp4"
+    
+    # Estos datos deben ser EXACTOS a los de tu panel de Wasender
+    token = "3242e0a0cb4a33f4e62ef6769c962a664b4a50cefb152aab2784441621d5b3a3"
+    session = "sid_17572876271" # O el ID que tengas activo
+    
+    print(f"🚀 Intentando envío a {numero_destino}...")
+    
+    try:
+        exito, respuesta = spider.main(numero_destino, mensaje, video, token, session)
+        
+        if exito:
+            print(f"✅ ¡FUNCIONA! La API aceptó el mensaje.\nRespuesta: {respuesta}")
+        else:
+            print(f"❌ FALLÓ: La API rechazó el envío.\nMotivo: {respuesta}")
+            
+    except Exception as e:
+        print(f"💥 ERROR CRÍTICO: No se pudo ni siquiera conectar con la función.\nDetalle: {e}")
+
+if __name__ == "__main__":
+    prueba_minima()
+
+--- FIN DEL ARCHIVO ---
+
+FILE_PATH: ./test_conexion_config.py
+-------------------------------------------
+import mariadb
+import requests
+
+def test_wasender_config():
+    try:
+        conn = mariadb.connect(user="root", password="cygnus_root", host="127.0.0.1", port=3306, database="cygnus_db")
+        cur = conn.cursor()
+        cur.execute("SELECT nombre_cuenta, api_token FROM cuentas_config WHERE nombre_cuenta = 'Principal'")
+        res = cur.fetchone()
+        
+        if res:
+            nombre, token = res
+            # Usamos la URL que ya funciona en tu spider.py
+            url_test = "https://www.wasenderapi.com/api/send-message" 
+            headers = {"Authorization": f"Bearer {token}", "Content-Type": "application/json"}
+            
+            # Hacemos una petición vacía solo para ver si el Token es aceptado (400 = Token OK, falta datos / 401 = Token Mal)
+            response = requests.post(url_test, headers=headers, json={}, timeout=15)
+            
+            if response.status_code != 401:
+                print(f"✅ ¡Token de cuenta '{nombre}' validado exitosamente!")
+            else:
+                print(f"❌ Token rechazado (401 Unauthorized).")
+        conn.close()
+    except Exception as e:
+        print(f"💥 Error: {e}")
+
+if __name__ == "__main__":
+    test_wasender_config()
+
+--- FIN DEL ARCHIVO ---
+
+FILE_PATH: ./reparar_sintaxis.sh
+-------------------------------------------
+#!/bin/bash
+# Ruta del archivo
+DB_FILE="/home/nmiuc/ssll/cbh/spider_engine/database.py"
+
+# 1. Crear backup de seguridad (versionado)
+cp "$DB_FILE" "${DB_FILE}.bak2"
+
+echo "✅ Backup de seguridad creado: database.py.bak2"
+
+# 2. Aplicar cambio quirúrgico en la línea 126
+# Cambiamos replace("+", "") por replace('+', '')
+sed -i "126s/replace(\"+\", \"\")/replace('+', '')/" "$DB_FILE"
+
+echo "🚀 Sintaxis corregida. El ID dinámico ahora es compatible con Python 3.9."
+
+--- FIN DEL ARCHIVO ---
+
+FILE_PATH: ./hacer_errores_visibles.sh
+-------------------------------------------
+#!/bin/bash
+DB_FILE="/home/nmiuc/ssll/cbh/spider_engine/database.py"
+
+# 1. Crear backup (Protocolo de Seguridad Wilmer)
+cp "$DB_FILE" "${DB_FILE}.bak_seguro"
+echo "✅ Backup creado: database.py.bak_seguro"
+
+# 2. Inyectar alerta si el Token está vacío
+sed -i '/t_dyn = acc_cfg.get("api_key", "")/a \    if not t_dyn:\n        placeholder.error("❌ Error: La API Key de este número está vacía en la base de datos.")\n        return' "$DB_FILE"
+
+# 3. Cambiar el "pass" por una alerta real del error
+# Buscamos la línea del except y la reemplazamos
+sed -i 's/except Exception as e: pass/except Exception as e: placeholder.error(f"💥 Error al enviar a {numero}: {e}")/' "$DB_FILE"
+
+# 4. Mostrar el error si la API responde con fallo (exito == False)
+# Buscamos el final del bloque "if exito:" para añadir un "else"
+sed -i '/conn.close()/a \            else:\n                placeholder.error(f"❌ API Error en {numero}: {respuesta}")' "$DB_FILE"
+
+echo "🚀 Cambios aplicados. Ahora el sistema nos dirá la verdad sobre los envíos."
+
+--- FIN DEL ARCHIVO ---
+
+FILE_PATH: ./investigar_api.py
+-------------------------------------------
+import mariadb
+import requests
+
+def investigar():
+    try:
+        conn = mariadb.connect(user="root", password="cygnus_root", host="127.0.0.1", port=3306, database="cygnus_db")
+        cur = conn.cursor()
+        cur.execute("SELECT api_token FROM cuentas_config WHERE nombre_cuenta = 'Principal'")
+        res = cur.fetchone()
+        conn.close()
+        if not res: return
+        token = res[0]
+
+        # Estructuras de endpoints reportadas en integraciones similares
+        pruebas = [
+            {"url": "https://www.wasenderapi.com/api/v1/messages/inbound", "auth": "header"},
+            {"url": "https://www.wasenderapi.com/api/v1/get_bajas", "auth": "params"},
+            {"url": "https://wasenderapi.com/api/v1/chats", "auth": "header"},
+            {"url": "https://www.wasenderapi.com/api/v1/get-messages", "auth": "params"}
+        ]
+
+        for p in pruebas:
+            print(f"📡 Investigando: {p['url']} (Auth: {p['auth']})")
+            try:
+                if p['auth'] == "header":
+                    r = requests.get(p['url'], headers={"Authorization": f"Bearer {token}"}, timeout=10)
+                else:
+                    r = requests.get(p['url'], params={"token": token}, timeout=10)
+                
+                if r.status_code == 200:
+                    print(f"✅ ¡RESPUESTA EXITOSA!")
+                    print(f"📦 Datos: {r.text[:200]}")
+                    break
+                else:
+                    print(f"❌ Status {r.status_code}")
+            except Exception as e:
+                print(f"⚠️ Error de conexión en esta ruta.")
+
+    except Exception as e:
+        print(f"💥 Error técnico: {e}")
+
+if __name__ == "__main__":
+    investigar()
+
+--- FIN DEL ARCHIVO ---
+
+FILE_PATH: ./update_spider_multicanal.sh
+-------------------------------------------
+#!/bin/bash
+# Script Quirúrgico para spider.py - Cygnus Hub
+
+FILE="/home/nmiuc/ssll/cbh/spider_engine/spider.py"
+BACKUP="/home/nmiuc/ssll/cbh/spider_engine/spider.py.bak"
+
+echo "💾 Creando backup de seguridad..."
+cp "$FILE" "$BACKUP"
+
+echo "💉 Aplicando cambios en spider.py..."
+
+# 1. Modificar la firma de la función main para recibir token_dinamico
+sed -i 's/def main(numero, mensaje, url_video):/def main(numero, mensaje, url_video, token_dinamico):/' "$FILE"
+
+# 2. Comentar la línea del token fijo para seguridad
+sed -i 's/token = "3242e0a0cb4a33f4e62ef6769c962a664b4a50cefb152aab2784441621d5b3a3"/# token_fijo_centralizado/' "$FILE"
+
+# 3. Actualizar los headers para usar la nueva variable
+sed -i 's/"Authorization": f"Bearer {token}"/"Authorization": f"Bearer {token_dinamico}"/' "$FILE"
+
+echo "✅ Proceso completado. spider.py ahora es dinámico."
+
+--- FIN DEL ARCHIVO ---
+
+FILE_PATH: ./restaurar_codigo.sh
+-------------------------------------------
+#!/bin/bash
+# Protocolo de Restauración de Código - Cygnus Hub
+BASE_DIR="/home/nmiuc/ssll/cbh"
+
+echo "🔄 Restaurando archivos de Python a la versión v1..."
+
+# Restaurar Interfaz
+cp "$BASE_DIR/hub/main.py.congelado_v1" "$BASE_DIR/hub/main.py"
+# Restaurar Motor de Datos
+cp "$BASE_DIR/spider_engine/database.py.congelado_v1" "$BASE_DIR/spider_engine/database.py"
+# Restaurar Motor de Envío
+cp "$BASE_DIR/spider_engine/spider.py.congelado_v1" "$BASE_DIR/spider_engine/spider.py"
+
+echo "✅ Código restaurado. Reiniciando contenedor..."
+docker restart cbh_hub
+
+--- FIN DEL ARCHIVO ---
+
+FILE_PATH: ./fix_main_expander.py
+-------------------------------------------
+path = '/home/nmiuc/ssll/cbh/hub/main.py'
+with open(path, 'r') as f:
+    content = f.read()
+
+# Lógica para contar cuántos son de Lista Negra
+count_logic = """
+            l_blacklist = [e for e in l_errs if e.get("Motivo") == "Lista Negra (DETENER)"]
+            l_otros_errs = [e for e in l_errs if e.get("Motivo") != "Lista Negra (DETENER)"]
+            
+            c1, c2, c3, c4 = st.columns(4)
+            c1.metric("Válidos", len(l_final))
+            c2.metric("Duplicados", len(l_dups))
+            c3.metric("Bajas (Blacklist)", len(l_blacklist))
+            c4.metric("Errores", len(l_otros_errs))
+"""
+
+# Inyectamos los métricos y el nuevo expander
+content = re.sub(r'c1, c2, c3 = st\.columns\(3\).*?c3\.metric\("Errores", len\(l_errs\)\)', count_logic, content, flags=re.DOTALL)
+
+# Añadimos el desplegable de Blacklist antes del de Errores
+expander_blacklist = """
+            if l_blacklist:
+                with st.expander(f"Ver {len(l_blacklist)} números en Lista Negra"):
+                    st.dataframe(pd.DataFrame(l_blacklist).astype(str), hide_index=True)
+            
+            if l_otros_errs:"""
+
+content = content.replace('if l_errs:', expander_blacklist)
+
+with open(path, 'w') as f:
+    f.write(content)
+
+--- FIN DEL ARCHIVO ---
+
+FILE_PATH: ./fix_database_syntax.sh
+-------------------------------------------
+#!/bin/bash
+# Ruta del archivo definida por Wilmer
+FILE="/home/nmiuc/ssll/cbh/spider_engine/database.py"
+BACKUP="/home/nmiuc/ssll/cbh/spider_engine/database.py.bak"
+
+# 1. Crear backup de seguridad
+cp "$FILE" "$BACKUP"
+
+# 2. Aplicar cambios quirúrgicos de indentación
+# Línea 87: Añadir 12 espacios para alinearla con el 'for' (total 16)
+sed -i '87s/^    /                /' "$FILE"
+
+# Líneas 88, 89 y 90: Añadir 16 espacios para alinearlas con el bloque interno (total 20)
+sed -i '88,90s/^    /                    /' "$FILE"
+
+echo "✅ Cambio aplicado. Se ha creado un backup en: $BACKUP"
+
+--- FIN DEL ARCHIVO ---
+
+FILE_PATH: ./test_logica_simple.py
+-------------------------------------------
+import sys
+
+def mostrar_logica_automatica(numero_input):
+    # 1. Limpiamos el número (quitamos +, espacios o guiones)
+    numero_limpio = "".join(filter(str.isdigit, numero_input))
+    
+    # 2. Generamos el ID automático (Prefijo profesional + número)
+    id_automatico = f"sid_{numero_limpio}"
+    
+    print("\n" + "="*40)
+    print(f"📱 NÚMERO INGRESADO: {numero_input}")
+    print(f"✨ ID DE SESIÓN GENERADO: {id_automatico}")
+    print("="*40)
+    print(f"\n💡 Resultado: Al guardar, el sistema usará '{id_automatico}'")
+    print("   sin que tú tengas que escribirlo manualmente.")
+    print("="*40 + "\n")
+
+if __name__ == "__main__":
+    if len(sys.argv) < 2:
+        print("\nUso: python3 test_logica_simple.py <numero>")
+        print("Ejemplo: python3 test_logica_simple.py +17572876271\n")
+    else:
+        mostrar_logica_automatica(sys.argv[1])
+
+--- FIN DEL ARCHIVO ---
+
+FILE_PATH: ./reparar_hub_final.sh
+-------------------------------------------
+#!/bin/bash
+# Ruta del archivo
+DB_FILE="/home/nmiuc/ssll/cbh/spider_engine/database.py"
+
+# 1. Backup de seguridad (Protocolo Wilmer)
+cp "$DB_FILE" "${DB_FILE}.bak_funciona"
+echo "✅ Backup creado: database.py.bak_funciona"
+
+# 2. Reconstrucción con la lógica que ACABA DE FUNCIONAR en tu prueba
+cat << 'INNER_EOF' > "$DB_FILE"
+import mariadb
+import time
+import sys
+import os
+import importlib.util
+import random
+
+def get_db_connection():
+    try:
+        return mariadb.connect(
+            user="root", 
+            password="cygnus_root", 
+            host="127.0.0.1", 
+            port=3306, 
+            database="cygnus_db"
+        )
+    except:
+        return None
+
+def login_user(u, p):
+    if u == "admin" and p == "cygnus2025": return ("Wilmer",)
+    return None
+
+def get_account_config(phone_num):
+    conn = get_db_connection()
+    if not conn: return {}
+    cur = conn.cursor()
+    config = {}
+    try:
+        cur.execute("CREATE TABLE IF NOT EXISTS system_accounts (phone_num VARCHAR(20) PRIMARY KEY, api_key TEXT, session_id TEXT)")
+        cur.execute("SELECT api_key, session_id FROM system_accounts WHERE phone_num = %s", (phone_num,))
+        row = cur.fetchone()
+        if row: config = {'api_key': row[0], 'session_id': row[1]}
+    except: pass
+    finally:
+        if conn: conn.close()
+    return config
+
+def get_all_accounts():
+    conn = get_db_connection()
+    if not conn: return []
+    cur = conn.cursor()
+    try:
+        cur.execute("SELECT phone_num FROM system_accounts")
+        return [row[0] for row in cur.fetchall()]
+    except: return []
+    finally:
+        if conn: conn.close()
+
+def save_account_config(phone_num, api_key, session_id):
+    conn = get_db_connection()
+    if not conn: return False
+    if not session_id or not str(session_id).strip():
+        limpio = "".join(filter(str.isdigit, str(phone_num)))
+        session_id = f"sid_{limpio}"
+    cur = conn.cursor()
+    try:
+        cur.execute("""
+            INSERT INTO system_accounts (phone_num, api_key, session_id) 
+            VALUES (%s, %s, %s) 
+            ON DUPLICATE KEY UPDATE api_key=%s, session_id=%s
+        """, (phone_num, api_key, session_id, api_key, session_id))
+        conn.commit()
+        return True
+    except: return False
+    finally:
+        if conn: conn.close()
+
+def save_and_cross_data(campana_nombre, contactos):
+    conn = get_db_connection()
+    if not conn: return contactos, [], []
+    cur = conn.cursor()
+    final_list, dups_list, errs_list, vistos = [], [], [], set()
+    try:
+        cur.execute("CREATE TABLE IF NOT EXISTS reportes (id INT AUTO_INCREMENT PRIMARY KEY, campana VARCHAR(100), nombre_contacto VARCHAR(100), numero VARCHAR(20), fecha_envio DATETIME, estado VARCHAR(20))")
+        cur.execute("SELECT numero FROM reportes")
+        db_nums = {str(row[0]).strip() for row in cur.fetchall()}
+        for c in contactos:
+            p_raw = str(c.get("Telefono", c.get("telefono", ""))).strip()
+            limpio = "".join(filter(str.isdigit, p_raw))
+            if len(limpio) >= 10:
+                final = "+1" + limpio if len(limpio) == 10 else ("+" + limpio if limpio.startswith("1") else limpio)
+                if final in db_nums or final in vistos:
+                    dups_list.append(c)
+                else:
+                    vistos.add(final)
+                    nuevo_c = c.copy()
+                    nuevo_c["Telefono"] = final
+                    final_list.append(nuevo_c)
+        return final_list, dups_list, errs_list
+    except: return contactos, [], []
+    finally:
+        if conn: conn.close()
+
+def execute_real_send(campana, lista, url_video, mensaje_texto, placeholder, sender_num):
+    spider_path = "/app/spider_engine/spider.py"
+    spec = importlib.util.spec_from_file_location("spider", spider_path)
+    spider = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(spider)
+    
+    acc_cfg = get_account_config(sender_num)
+    t_dyn = acc_cfg.get("api_key", "")
+    s_dyn = acc_cfg.get("session_id", f"sid_{str(sender_num).replace('+', '').strip()}")
+
+    if not t_dyn:
+        placeholder.error(f"❌ Error: El número {sender_num} no tiene API Key.")
+        return
+
+    for i, contacto in enumerate(lista):
+        nombre = contacto.get('Nombre', 'Cliente')
+        numero = contacto.get('Telefono', '')
+        # Usamos la misma lógica de saludo del test
+        msg_final = f"Hola {nombre}!\n\n{mensaje_texto}"
+        
+        # Espera aleatoria para seguridad
+        time.sleep(random.randint(5, 10))
+        
+        try:
+            # USAMOS LOS 5 PARÁMETROS QUE ACABAN DE FUNCIONAR
+            exito, respuesta = spider.main(numero, msg_final, url_video, t_dyn, s_dyn)
+            if exito:
+                conn = get_db_connection()
+                if conn:
+                    cur = conn.cursor()
+                    cur.execute("INSERT INTO reportes (campana, nombre_contacto, numero, fecha_envio, estado) VALUES (%s, %s, %s, NOW(), %s)", (campana, nombre, numero, 'Enviado'))
+                    conn.commit()
+                    conn.close()
+            else:
+                placeholder.error(f"❌ Error API en {numero}: {respuesta}")
+        except Exception as e:
+            placeholder.error(f"💥 Error al procesar {numero}: {e}")
+            
+    placeholder.success(f"✅ Campaña '{campana}' terminada.")
+INNER_EOF
+
+echo "🚀 Interfaz web sincronizada con el motor de envío."
+
+--- FIN DEL ARCHIVO ---
+
+FILE_PATH: ./test_video.py
+-------------------------------------------
+import streamlit as st
+import requests
+
+st.title("🧪 Triple Test de Formatos Multimedia")
+
+url_api = "https://www.wasenderapi.com/api/send-message"
+token = "3242e0a0cb4a33f4e62ef6769c962a664b4a50cefb152aab2784441621d5b3a3"
+
+# Datos de prueba
+tel = "14077458775"
+vid = "https://files.catbox.moe/v1pnfl.mp4"
+headers = {"Authorization": f"Bearer {token}", "Content-Type": "application/json"}
+
+col1, col2, col3 = st.columns(3)
+
+with col1:
+    if st.button("Formato A (media_url)"):
+        payload = {"to": tel, "text": "Prueba Formato A", "media_url": vid}
+        r = requests.post(url_api, headers=headers, json=payload)
+        st.write(r.json())
+
+with col2:
+    if st.button("Formato B (url)"):
+        # Muchas APIs usan 'url' en lugar de 'media_url'
+        payload = {"to": tel, "text": "Prueba Formato B", "url": vid}
+        r = requests.post(url_api, headers=headers, json=payload)
+        st.write(r.json())
+
+with col3:
+    if st.button("Formato C (type: video)"):
+        # Otras requieren especificar el tipo de mensaje
+        payload = {
+            "to": tel,
+            "text": "Prueba Formato C",
+            "media_url": vid,
+            "type": "video"
+        }
+        r = requests.post(url_api, headers=headers, json=payload)
+        st.write(r.json())
+
+--- FIN DEL ARCHIVO ---
+
+FILE_PATH: ./fix_diagnostico.sh
+-------------------------------------------
+#!/bin/bash
+DB_FILE="/home/nmiuc/ssll/cbh/spider_engine/database.py"
+
+# Backup de seguridad
+cp "$DB_FILE" "${DB_FILE}.bak_diag"
+
+# Inyectamos un mensaje informativo al inicio del envío
+sed -i '/def execute_real_send/a \    placeholder.info(f"📊 Iniciando envío para {len(lista)} contactos...")' "$DB_FILE"
+
+echo "✅ Diagnóstico activado. Ahora verás cuántos contactos se procesan en pantalla."
+
+--- FIN DEL ARCHIVO ---
+
+FILE_PATH: ./docker-compose.yml
+-------------------------------------------
+services:
+  mariadb:
+    image: mariadb:latest
+    container_name: cbh_mariadb
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: cygnus_root
+      MYSQL_DATABASE: cygnus_db
+    volumes:
+      - ./data/mysql:/var/lib/mysql
+    network_mode: host
+
+  app:
+    build: .
+    container_name: cbh_hub
+    restart: always
+    volumes:
+      - .:/app
+    network_mode: host
+    environment:
+      - DB_HOST=127.0.0.1
+      - DB_NAME=cygnus_db
+      - DB_USER=root
+      - DB_PASSWORD=cygnus_root
+    depends_on:
+      - mariadb
+
+--- FIN DEL ARCHIVO ---
+
+FILE_PATH: ./profesionalizar_sistema.sh
+-------------------------------------------
+#!/bin/bash
+# Rutas de archivos
+MAIN_FILE="/home/nmiuc/ssll/cbh/hub/main.py"
+DB_FILE="/home/nmiuc/ssll/cbh/spider_engine/database.py"
+
+# 1. Crear Backups de seguridad
+cp "$MAIN_FILE" "${MAIN_FILE}.bak"
+cp "$DB_FILE" "${DB_FILE}.bak"
+
+echo "✅ Backups creados: .bak"
+
+# 2. Modificar main.py (Línea 59): Pasar el número seleccionado (tel_sel) a la función
+# Buscamos la llamada y agregamos tel_sel como último parámetro
+sed -i '59s/placeholder)/placeholder, tel_sel)/' "$MAIN_FILE"
+
+# 3. Modificar main.py (Línea 109): Quitar el valor quemado del campo de texto
+# Cambiamos value="w_latino_001" por value="" para que esté limpio
+sed -i '109s/value="w_latino_001"/value=""/' "$MAIN_FILE"
+
+# 4. Modificar database.py (Línea 113): Actualizar cabecera de la función
+# Agregamos sender_num como parámetro aceptado
+sed -i '113s/placeholder):/placeholder, sender_num):/' "$DB_FILE"
+
+# 5. Modificar database.py (Líneas 123-125): Inyectar Lógica Inteligente
+# Reemplazamos las 3 líneas de carga estática por carga dinámica basada en el número
+sed -i '123,125c\    # Cargar configuración dinámica (Automática por número)\n    acc_cfg = get_account_config(sender_num)\n    t_dyn = acc_cfg.get("api_key", "")\n    s_dyn = acc_cfg.get("session_id") if acc_cfg.get("session_id") else f"sid_{str(sender_num).replace(\"+\", \"\").strip()}"' "$DB_FILE"
+
+echo "🚀 Sistema profesionalizado: ID de sesión ahora es automático (sid_numero)."
+
+--- FIN DEL ARCHIVO ---
+
+FILE_PATH: ./db_cleaner.py
+-------------------------------------------
+import mariadb
+import os
+import sys
+from dotenv import load_dotenv
+
+load_dotenv()
+
+def clean_database():
+    try:
+        # Usamos las variables de entorno para que Docker sepa a dónde ir
+        conn = mariadb.connect(
+            user=os.getenv("DB_USER", "root"),
+            password=os.getenv("DB_PASSWORD", "cygnus_root"),
+            host=os.getenv("DB_HOST", "cbh_mariadb"), # Nombre del servicio en Docker
+            port=3306,
+            database=os.getenv("DB_NAME", "cygnus_db")
+        )
+        cur = conn.cursor()
+        
+        print("\n⚠️  Iniciando limpieza de base de datos...")
+        
+        # Desactivar chequeo de llaves foráneas para evitar errores de integridad
+        cur.execute("SET FOREIGN_KEY_CHECKS = 0;")
+        
+        tablas = ['envios', 'destinatarios', 'campanas', 'oficinas']
+        for tabla in tablas:
+            try:
+                cur.execute(f"TRUNCATE TABLE {tabla};")
+                print(f"✅ Tabla '{tabla}' vaciada.")
+            except:
+                print(f"ℹ️  La tabla '{tabla}' no existía o ya estaba limpia.")
+        
+        cur.execute("SET FOREIGN_KEY_CHECKS = 1;")
+        
+        conn.commit()
+        print("\n✨ Base de datos impecable. Lista para nuevas pruebas.")
+        
+    except Exception as e:
+        print(f"\n❌ Error de conexión: {e}")
+    finally:
+        if 'conn' in locals():
+            conn.close()
+
+if __name__ == "__main__":
+    confirm = input("¿Confirmas borrar TODO en 'cygnus_db'? (s/n): ")
+    if confirm.lower() == 's':
+        clean_database()
+    else:
+        print("Operación cancelada.")
+
+--- FIN DEL ARCHIVO ---
+
+FILE_PATH: ./webhook_receiver.py
+-------------------------------------------
+from flask import Flask, request, jsonify
+import mariadb
+import datetime
+
+app = Flask(__name__)
+
+def registrar_baja(numero):
+    try:
+        conn = mariadb.connect(
+            user="root", password="cygnus_root", 
+            host="127.0.0.1", port=3306, database="cygnus_db"
+        )
+        cur = conn.cursor()
+        # Limpiar número (solo dígitos)
+        num_clean = ''.join(filter(str.isdigit, str(numero)))
+        cur.execute("INSERT IGNORE INTO blacklist (numero) VALUES (%s)", (num_clean,))
+        conn.commit()
+        conn.close()
+        return True
+    except Exception as e:
+        print(f"❌ Error DB: {e}")
+        return False
+
+@app.route('/webhook', methods=['POST'])
+def listener():
+    data = request.json
+    try:
+        msg_info = data.get('data', {}).get('messages', {})
+        mensaje = msg_info.get('messageBody', '').strip().upper()
+        remitente = msg_info.get('key', {}).get('cleanedSenderPn', 'Desconocido')
+
+        # Filtro de bajas (Detener, Stop, Baja)
+        if any(palabra in mensaje for palabra in ["DETENER", "STOP", "BAJA"]):
+            if registrar_baja(remitente):
+                ahora = datetime.datetime.now().strftime('%H:%M:%S')
+                print(f"🚫 [{ahora}] BAJA REGISTRADA: {remitente}")
+            
+    except Exception:
+        pass
+    
+    return jsonify({"status": "received"}), 200
+
+if __name__ == "__main__":
+    app.run(host='0.0.0.0', port=7502)
+
+--- FIN DEL ARCHIVO ---
+
+FILE_PATH: ./aplicar_regla_5.sh
+-------------------------------------------
+#!/bin/bash
+# Archivo a modificar
+DB_FILE="/home/nmiuc/ssll/cbh/spider_engine/database.py"
+
+# 1. Crear backup de seguridad (Protocolo Wilmer)
+cp "$DB_FILE" "${DB_FILE}.bak_regla5"
+echo "✅ Backup creado: database.py.bak_regla5"
+
+# 2. Insertar la regla de los 5 justo después de definir la función
+# Usamos un marcador para asegurar el lugar correcto
+sed -i '/def save_and_cross_data(campana_nombre, contactos):/a \    if contactos and len(contactos) <= 5:\n        return contactos, [], []' "$DB_FILE"
+
+# 3. Insertar aviso visual de cuántos contactos se van a enviar
+sed -i '/def execute_real_send(campana, lista, url_video, mensaje_texto, placeholder, sender_num):/a \    placeholder.info(f"📊 Procesando envío para {len(lista)} contactos...")' "$DB_FILE"
+
+echo "🚀 Sincronización completada. La regla de los 5 y el monitor están activos."
+
+--- FIN DEL ARCHIVO ---
+
+FILE_PATH: ./reporte_completo_20251228_0230.txt
+-------------------------------------------
+
+--- FIN DEL ARCHIVO ---
+
+FILE_PATH: ./activar_limpieza.sh
+-------------------------------------------
+#!/bin/bash
+DB_FILE="/home/nmiuc/ssll/cbh/spider_engine/database.py"
+MAIN_FILE="/home/nmiuc/ssll/cbh/hub/main.py"
+
+# 1. Backups
+cp "$DB_FILE" "${DB_FILE}.bak_btn"
+cp "$MAIN_FILE" "${MAIN_FILE}.bak_btn"
+echo "✅ Backups creados."
+
+# 2. Agregar función de borrado a database.py
+cat << 'FUNC_EOF' >> "$DB_FILE"
+
+def delete_from_blacklist(numbers):
+    if not numbers: return False
+    conn = get_db_connection()
+    if not conn: return False
+    cur = conn.cursor()
+    try:
+        # Crea los placeholders %s según la cantidad de números
+        placeholders = ', '.join(['%s'] * len(numbers))
+        cur.execute(f"DELETE FROM blacklist WHERE numero IN ({placeholders})", tuple(numbers))
+        conn.commit()
+        return True
+    except: return False
+    finally:
+        if conn: conn.close()
+FUNC_EOF
+echo "✅ Función delete_from_blacklist agregada a database.py."
+
+# 3. Insertar el botón y la lógica en main.py
+# Reemplazamos el comentario por el código del botón
+python3 - << 'PY_EOF'
+import sys
+
+path = "/home/nmiuc/ssll/cbh/hub/main.py"
+with open(path, 'r') as f:
+    content = f.read()
+
+btn_logic = """
+                        if st.button("🔄 Reincorporar Seleccionados"):
+                            seleccionados = edited_df[edited_df["Seleccionar"] == True]["numero"].tolist()
+                            if seleccionados:
+                                if db.delete_from_blacklist(seleccionados):
+                                    st.success(f"✅ {len(seleccionados)} números reincorporados exitosamente.")
+                                    st.rerun()
+                                else:
+                                    st.error("❌ Error al intentar eliminar de la lista.")
+                            else:
+                                st.warning("⚠️ Por favor, selecciona al menos un número.")
+"""
+
+target = "# Lógica de reincorporación aquí si es necesaria"
+if target in content:
+    new_content = content.replace(target, btn_logic)
+    with open(path, 'w') as f:
+        f.write(new_content)
+    print("✅ Botón y lógica insertados en main.py.")
+else:
+    print("❌ No se encontró el comentario de anclaje en main.py.")
+PY_EOF
+
+echo "🚀 Proceso completado. Refresca el Hub en tu navegador."
+
+--- FIN DEL ARCHIVO ---
+
+FILE_PATH: ./test_lectura_mensajes.py
+-------------------------------------------
+import mariadb
+import requests
+import json
+
+def probar_lectura_api():
+    print("📡 Iniciando prueba de lectura de mensajes...")
+    
+    try:
+        # 1. Obtener el Token de la DB
+        conn = mariadb.connect(user="root", password="cygnus_root", host="127.0.0.1", port=3306, database="cygnus_db")
+        cur = conn.cursor()
+        cur.execute("SELECT api_token FROM cuentas_config WHERE nombre_cuenta = 'Principal'")
+        res = cur.fetchone()
+        conn.close()
+
+        if not res:
+            print("❌ No se encontró el token en la base de datos.")
+            return
+        
+        token = res[0]
+        # Endpoint para obtener mensajes recibidos (Ajustado según auditoría de negrear_final.py)
+        url_mensajes = "https://www.wasenderapi.com/api/v1/get-messages" 
+        headers = {"Authorization": f"Bearer {token}"}
+        
+        print("📥 Solicitando mensajes a WASender...")
+        response = requests.get(url_mensajes, headers=headers, timeout=15)
+        
+        if response.status_code == 200:
+            data = response.json()
+            # Intentamos extraer la lista de mensajes (usualmente en 'data' o directamente la lista)
+            mensajes = data if isinstance(data, list) else data.get('data', [])
+            
+            if not mensajes:
+                print("info: No se han recibido mensajes recientemente.")
+            else:
+                print(f"✅ Se encontraron {len(mensajes)} mensajes nuevos:\n")
+                for msg in mensajes:
+                    # Extraemos remitente y texto (ajustar según respuesta real de la API)
+                    remitente = msg.get('from', 'Desconocido')
+                    texto = msg.get('body', msg.get('text', 'Sin contenido'))
+                    print(f"👤 De: {remitente} | 💬 Dice: {texto}")
+                    
+                    # Verificación de lógica de baja
+                    if "DETENER" in texto.upper():
+                        print(f"   ⚠️  ¡ALERTA DE BAJA DETECTADA para el número {remitente}!")
+        else:
+            print(f"❌ Error API ({response.status_code}): {response.text}")
+
+    except Exception as e:
+        print(f"💥 Error técnico: {e}")
+
+if __name__ == "__main__":
+    probar_lectura_api()
+
+--- FIN DEL ARCHIVO ---
+
+FILE_PATH: ./restaurar_db.sh
+-------------------------------------------
+#!/bin/bash
+# Protocolo de Restauración de DB - Cygnus Hub
+ESTRUCTURA="/home/nmiuc/ssll/cbh/db/estructura_congelada_v1.sql"
+
+echo "⚠️  Restaurando estructura original de MariaDB..."
+
+if [ -f "$ESTRUCTURA" ]; then
+    docker exec -i cbh_mariadb mariadb -u root -pcygnus_root cygnus_db < "$ESTRUCTURA"
+    echo "✅ Estructura v1 restaurada con éxito."
+else
+    echo "❌ Error: No se encontró el archivo estructura_congelada_v1.sql"
+fi
+
+--- FIN DEL ARCHIVO ---
+
+FILE_PATH: ./db/estructura_congelada_v1.sql
+-------------------------------------------
+OCI runtime exec failed: exec failed: unable to start container process: exec: "mysqldump": executable file not found in $PATH: unknown
+
+--- FIN DEL ARCHIVO ---
+
+FILE_PATH: ./db/init.sql
+-------------------------------------------
+CREATE DATABASE IF NOT EXISTS cygnus_db;
+USE cygnus_db;
+
+CREATE TABLE IF NOT EXISTS campanas (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(100) UNIQUE NOT NULL,
+    fecha_creacion TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS destinatarios (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    telefono VARCHAR(20) UNIQUE NOT NULL,
+    nombre VARCHAR(100),
+    oficina VARCHAR(100),
+    ultima_campana VARCHAR(100),
+    fecha_registro TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS envios (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    destinatario_id INT,
+    campana_id INT,
+    estado VARCHAR(20) DEFAULT 'pendiente',
+    fecha_envio TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (destinatario_id) REFERENCES destinatarios(id),
+    FOREIGN KEY (campana_id) REFERENCES campanas(id)
+);
+
+--- FIN DEL ARCHIVO ---
+
+FILE_PATH: ./prueba_metodo_received.py
+-------------------------------------------
+import mariadb
+import requests
+
+def probar_metodo():
+    try:
+        conn = mariadb.connect(user="root", password="cygnus_root", host="127.0.0.1", port=3306, database="cygnus_db")
+        cur = conn.cursor()
+        cur.execute("SELECT api_token FROM cuentas_config WHERE nombre_cuenta = 'Principal'")
+        res = cur.fetchone()
+        conn.close()
+        if not res: return
+        token = res[0]
+
+        url = "https://www.wasenderapi.com/api/messages/received"
+        
+        # Prueba A: POST con Header
+        print(f"📡 Probando POST en: {url}")
+        r_post = requests.post(url, headers={"Authorization": f"Bearer {token}"}, timeout=10)
+        print(f"   Resultado POST: {r_post.status_code}")
+        if r_post.status_code == 200:
+            print(f"   📦 Datos: {r_post.text[:200]}")
+
+        # Prueba B: GET con Token en URL (como sugería tu código antiguo)
+        print(f"📡 Probando GET con parámetro token...")
+        r_get_param = requests.get(url, params={"token": token}, timeout=10)
+        print(f"   Resultado GET con Param: {r_get_param.status_code}")
+        if r_get_param.status_code == 200:
+            print(f"   📦 Datos: {r_get_param.text[:200]}")
+
+    except Exception as e:
+        print(f"💥 Error: {e}")
+
+if __name__ == "__main__":
+    probar_metodo()
+
+--- FIN DEL ARCHIVO ---
+
+FILE_PATH: ./test_full_logic.py
+-------------------------------------------
+import mariadb
+import sys
+
+def get_db_connection():
+    try:
+        return mariadb.connect(
+            user="root", 
+            password="cygnus_root", 
+            host="127.0.0.1", 
+            port=3306, 
+            database="cygnus_db"
+        )
+    except Exception as e:
+        print(f"❌ Error de conexión: {e}")
+        return None
+
+def verify_and_get_id(phone_num, api_key):
+    conn = get_db_connection()
+    if not conn: return
+    
+    cur = conn.cursor()
+    print(f"\n--- VALIDANDO REGISTRO ---")
+    print(f"Número: {phone_num}")
+    print(f"API Key: {api_key[:10]}********") # Por seguridad no mostramos toda la key
+    
+    try:
+        # Buscamos si el número ya tiene una configuración
+        cur.execute("SELECT session_id, api_key FROM system_accounts WHERE phone_num = %s", (phone_num,))
+        row = cur.fetchone()
+        
+        if row:
+            db_session = row[0]
+            db_key = row[1]
+            print(f"✅ Registro encontrado.")
+            print(f"🔗 ID de Sesión actual: {db_session}")
+            if db_key != api_key:
+                print(f"⚠️ Nota: La API Key ingresada es distinta a la guardada.")
+        else:
+            # Lógica automática que propusiste: usar el ID de Wasender (el número)
+            generated_id = f"sid_{phone_num.replace('+', '').strip()}"
+            print(f"✨ Nuevo número detectado.")
+            print(f"⚙️ ID de Sesión generado automáticamente: {generated_id}")
+            
+    except Exception as e:
+        print(f"❌ Error: {e}")
+    finally:
+        conn.close()
+
+if __name__ == "__main__":
+    if len(sys.argv) < 3:
+        print("Uso: python3 test_full_logic.py <numero> <api_key>")
+    else:
+        verify_and_get_id(sys.argv[1], sys.argv[2])
+
+--- FIN DEL ARCHIVO ---
+
+FILE_PATH: ./fijar_cygnus_definitivo.sh
+-------------------------------------------
+#!/bin/bash
+# Ruta del archivo
+DB_FILE="/home/nmiuc/ssll/cbh/spider_engine/database.py"
+
+# 1. Backup de seguridad (Protocolo Wilmer)
+cp "$DB_FILE" "${DB_FILE}.bak_final"
+echo "✅ Backup creado: database.py.bak_final"
+
+# 2. Reconstrucción total con sincronización de 5 parámetros
+cat << 'INNER_EOF' > "$DB_FILE"
+import mariadb
+import time
+import sys
+import os
+import importlib.util
+import random
+
+def get_db_connection():
+    try:
+        # Se usa 127.0.0.1 por el network_mode: host del docker-compose
+        return mariadb.connect(
+            user="root", 
+            password="cygnus_root", 
+            host="127.0.0.1", 
+            port=3306, 
+            database="cygnus_db"
+        )
+    except:
+        return None
+
+def login_user(u, p):
+    if u == "admin" and p == "cygnus2025": return ("Wilmer",)
+    return None
+
+def get_account_config(phone_num):
+    conn = get_db_connection()
+    if not conn: return {}
+    cur = conn.cursor()
+    config = {}
+    try:
+        cur.execute("CREATE TABLE IF NOT EXISTS system_accounts (phone_num VARCHAR(20) PRIMARY KEY, api_key TEXT, session_id TEXT)")
+        cur.execute("SELECT api_key, session_id FROM system_accounts WHERE phone_num = %s", (phone_num,))
+        row = cur.fetchone()
+        if row: config = {'api_key': row[0], 'session_id': row[1]}
+    except: pass
+    finally:
+        if conn: conn.close()
+    return config
+
+def get_all_accounts():
+    conn = get_db_connection()
+    if not conn: return []
+    cur = conn.cursor()
+    try:
+        cur.execute("SELECT phone_num FROM system_accounts")
+        return [row[0] for row in cur.fetchall()]
+    except: return []
+    finally:
+        if conn: conn.close()
+
+def save_account_config(phone_num, api_key, session_id):
+    conn = get_db_connection()
+    if not conn: return False
+    # Generación automática de sid si viene vacío
+    if not session_id or not str(session_id).strip():
+        limpio = "".join(filter(str.isdigit, str(phone_num)))
+        session_id = f"sid_{limpio}"
+    cur = conn.cursor()
+    try:
+        cur.execute("""
+            INSERT INTO system_accounts (phone_num, api_key, session_id) 
+            VALUES (%s, %s, %s) 
+            ON DUPLICATE KEY UPDATE api_key=%s, session_id=%s
+        """, (phone_num, api_key, session_id, api_key, session_id))
+        conn.commit()
+        return True
+    except: return False
+    finally:
+        if conn: conn.close()
+
+def save_and_cross_data(campana_nombre, contactos):
+    conn = get_db_connection()
+    if not conn: return contactos, [], []
+    cur = conn.cursor()
+    final_list, dups_list, errs_list, vistos = [], [], [], set()
+    try:
+        cur.execute("CREATE TABLE IF NOT EXISTS reportes (id INT AUTO_INCREMENT PRIMARY KEY, campana VARCHAR(100), nombre_contacto VARCHAR(100), numero VARCHAR(20), fecha_envio DATETIME, estado VARCHAR(20))")
+        cur.execute("SELECT numero FROM reportes")
+        db_nums = {str(row[0]).strip() for row in cur.fetchall()}
+        for c in contactos:
+            p_raw = str(c.get("Telefono", c.get("telefono", ""))).strip()
+            limpio = "".join(filter(str.isdigit, p_raw))
+            if len(limpio) >= 10:
+                final = "+1" + limpio if len(limpio) == 10 else ("+" + limpio if limpio.startswith("1") else limpio)
+                if final in db_nums or final in vistos:
+                    dups_list.append(c)
+                else:
+                    vistos.add(final)
+                    nuevo_c = c.copy()
+                    nuevo_c["Telefono"] = final
+                    final_list.append(nuevo_c)
+        return final_list, dups_list, errs_list
+    except: return contactos, [], []
+    finally:
+        if conn: conn.close()
+
+def execute_real_send(campana, lista, url_video, mensaje_texto, placeholder, sender_num):
+    spider_path = "/app/spider_engine/spider.py"
+    if not os.path.exists(spider_path):
+        placeholder.error("❌ Error: No se halló el spider")
+        return
+    spec = importlib.util.spec_from_file_location("spider", spider_path)
+    spider = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(spider)
+    
+    # Buscamos la credencial específica del emisor seleccionado
+    acc_cfg = get_account_config(sender_num)
+    t_dyn = acc_cfg.get("api_key", "")
+    s_dyn = acc_cfg.get("session_id", f"sid_{str(sender_num).replace('+', '').strip()}")
+
+    if not t_dyn:
+        placeholder.error(f"❌ Error: El número {sender_num} no tiene API Key configurada.")
+        return
+
+    for i, contacto in enumerate(lista):
+        nombre = contacto.get('Nombre', 'Cliente')
+        numero = contacto.get('Telefono', '')
+        msg_final = f"Hola!\n\n{mensaje_texto}"
+        time.sleep(random.randint(5, 10))
+        try:
+            # AQUÍ SE ENVIAN LOS 5 DATOS AL SPIDER
+            exito, respuesta = spider.main(numero, msg_final, url_video, t_dyn, s_dyn)
+            if exito:
+                conn = get_db_connection()
+                if conn:
+                    cur = conn.cursor()
+                    cur.execute("INSERT INTO reportes (campana, nombre_contacto, numero, fecha_envio, estado) VALUES (%s, %s, %s, NOW(), %s)", (campana, nombre, numero, 'Enviado'))
+                    conn.commit()
+                    conn.close()
+            else:
+                placeholder.error(f"❌ API rechazo a {nombre}: {respuesta}")
+        except Exception as e:
+            placeholder.error(f"💥 Error al procesar {nombre}: {e}")
+    placeholder.success(f"✅ Campaña '{campana}' terminada.")
+INNER_EOF
+
+echo "🚀 Sistema sincronizado. Los 5 cables están conectados y la indentación es perfecta."
+
+--- FIN DEL ARCHIVO ---
+
+FILE_PATH: ./spider_engine/database.py
+-------------------------------------------
+import mariadb
+import time
+import sys
+import os
+import importlib.util
+import random
+
+def get_db_connection():
+    try:
+        return mariadb.connect(
+            user="root", 
+            password="cygnus_root", 
+            host="127.0.0.1", 
+            port=3306, 
+            database="cygnus_db"
+        )
+    except:
+        return None
+
+def login_user(u, p):
+    if u == "admin" and p == "cygnus2025": return ("Wilmer",)
+    return None
+
+def get_account_config(phone_num):
+    conn = get_db_connection()
+    if not conn: return {}
+    cur = conn.cursor()
+    config = {}
+    try:
+        cur.execute("CREATE TABLE IF NOT EXISTS system_accounts (phone_num VARCHAR(20) PRIMARY KEY, api_key TEXT, session_id TEXT)")
+        cur.execute("SELECT api_key, session_id FROM system_accounts WHERE phone_num = %s", (phone_num,))
+        row = cur.fetchone()
+        if row: config = {'api_key': row[0], 'session_id': row[1]}
+    except: pass
+    finally:
+        if conn: conn.close()
+    return config
+
+def get_all_accounts():
+    conn = get_db_connection()
+    if not conn: return []
+    cur = conn.cursor()
+    try:
+        cur.execute("SELECT phone_num FROM system_accounts")
+        return [row[0] for row in cur.fetchall()]
+    except: return []
+    finally:
+        if conn: conn.close()
+
+def save_account_config(phone_num, api_key, session_id):
+    conn = get_db_connection()
+    if not conn: return False
+    if not session_id or not str(session_id).strip():
+        limpio = "".join(filter(str.isdigit, str(phone_num)))
+        session_id = f"sid_{limpio}"
+    cur = conn.cursor()
+    try:
+        cur.execute("""
+            INSERT INTO system_accounts (phone_num, api_key, session_id) 
+            VALUES (%s, %s, %s) 
+            ON DUPLICATE KEY UPDATE api_key=%s, session_id=%s
+        """, (phone_num, api_key, session_id, api_key, session_id))
+        conn.commit()
+        return True
+    except: return False
+    finally:
+        if conn: conn.close()
+
+def save_and_cross_data(campana_nombre, contactos):
+    if contactos and len(contactos) <= 5:
+        return contactos, [], []
+    conn = get_db_connection()
+    if not conn: return contactos, [], []
+    cur = conn.cursor()
+    final_list, dups_list, errs_list, vistos = [], [], [], set()
+    try:
+        cur.execute("CREATE TABLE IF NOT EXISTS reportes (id INT AUTO_INCREMENT PRIMARY KEY, campana VARCHAR(100), nombre_contacto VARCHAR(100), numero VARCHAR(20), fecha_envio DATETIME, estado VARCHAR(20))")
+        cur.execute("SELECT numero FROM reportes")
+        db_nums = {str(row[0]).strip() for row in cur.fetchall()}
+        for c in contactos:
+            p_raw = str(c.get("Telefono", c.get("telefono", ""))).strip()
+            limpio = "".join(filter(str.isdigit, p_raw))
+            if len(limpio) >= 10:
+                final = "+1" + limpio if len(limpio) == 10 else ("+" + limpio if limpio.startswith("1") else limpio)
+                if final in db_nums or final in vistos:
+                    dups_list.append(c)
+                else:
+                    vistos.add(final)
+                    nuevo_c = c.copy()
+                    nuevo_c["Telefono"] = final
+                    final_list.append(nuevo_c)
+        return final_list, dups_list, errs_list
+    except: return contactos, [], []
+    finally:
+        if conn: conn.close()
+
+def execute_real_send(campana, lista, url_video, mensaje_texto, placeholder, sender_num):
+    placeholder.info(f"📊 Procesando envío para {len(lista)} contactos...")
+    placeholder.info(f"📊 Iniciando envío para {len(lista)} contactos...")
+    spider_path = "/app/spider_engine/spider.py"
+    spec = importlib.util.spec_from_file_location("spider", spider_path)
+    spider = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(spider)
+    
+    acc_cfg = get_account_config(sender_num)
+    t_dyn = acc_cfg.get("api_key", "")
+    s_dyn = acc_cfg.get("session_id", f"sid_{str(sender_num).replace('+', '').strip()}")
+
+    if not t_dyn:
+        placeholder.error(f"❌ Error: El número {sender_num} no tiene API Key.")
+        return
+
+    for i, contacto in enumerate(lista):
+        nombre = contacto.get('Nombre', 'Cliente')
+        numero = contacto.get('Telefono', '')
+        # Usamos la misma lógica de saludo del test
+        msg_final = f"Hola {nombre}!\n\n{mensaje_texto}"
+        
+        # Espera aleatoria para seguridad
+        time.sleep(random.randint(5, 10))
+        
+        try:
+            # USAMOS LOS 5 PARÁMETROS QUE ACABAN DE FUNCIONAR
+            exito, respuesta = spider.main(numero, msg_final, url_video, t_dyn, s_dyn)
+            if exito:
+                conn = get_db_connection()
+                if conn:
+                    cur = conn.cursor()
+                    cur.execute("INSERT INTO reportes (campana, nombre_contacto, numero, fecha_envio, estado) VALUES (%s, %s, %s, NOW(), %s)", (campana, nombre, numero, 'Enviado'))
+                    conn.commit()
+                    conn.close()
+            else:
+                placeholder.error(f"❌ Error API en {numero}: {respuesta}")
+        except Exception as e:
+            placeholder.error(f"💥 Error al procesar {numero}: {e}")
+            
+    placeholder.success(f"✅ Campaña '{campana}' terminada.")
+
+def delete_from_blacklist(numbers):
+    if not numbers: return False
+    conn = get_db_connection()
+    if not conn: return False
+    cur = conn.cursor()
+    try:
+        # Crea los placeholders %s según la cantidad de números
+        placeholders = ', '.join(['%s'] * len(numbers))
+        cur.execute(f"DELETE FROM blacklist WHERE numero IN ({placeholders})", tuple(numbers))
+        conn.commit()
+        return True
+    except: return False
+    finally:
+        if conn: conn.close()
+
+--- FIN DEL ARCHIVO ---
+
+FILE_PATH: ./spider_engine/__init__.py
+-------------------------------------------
+
+--- FIN DEL ARCHIVO ---
+
+FILE_PATH: ./spider_engine/spider.py
+-------------------------------------------
+import requests
+import json
+
+def main(numero, mensaje, url_video, token_dinamico, session_id="w_latino_001"):
+    url_api = f"https://www.wasenderapi.com/api/send-message?session={session_id}"
+    
+    headers = {
+        "Authorization": f"Bearer {token_dinamico}",
+        "Content-Type": "application/json"
+    }
+    
+    num_limpio = "".join(filter(str.isdigit, str(numero)))
+    if len(num_limpio) == 10:
+        final_num = "+1" + num_limpio
+    elif len(num_limpio) == 11 and num_limpio.startswith('1'):
+        final_num = "+" + num_limpio
+    else:
+        final_num = num_limpio
+
+    payload = {
+        "to": final_num,
+        "videoUrl": url_video.strip(),
+        "text": mensaje
+    }
+    
+    try:
+        r = requests.post(url_api, headers=headers, json=payload, timeout=30)
+        return (True, r.text) if r.status_code == 200 else (False, f"Error {r.status_code}: {r.text}")
+    except Exception as e:
+        return False, str(e)
+
+--- FIN DEL ARCHIVO ---
+
+FILE_PATH: ./spider_engine/validator.py
+-------------------------------------------
+import re
+import pandas as pd
+
+def clean_us_phone(phone):
+    if pd.isna(phone) or str(phone).strip().lower() in ['nan', 'none', '']:
+        return None, "Vacio"
+    phone_str = str(phone).split('.')[0]
+    digits = re.sub(r'\D', '', phone_str)
+    if len(digits) == 10: return f"+1{digits}", None
+    elif len(digits) == 11 and digits.startswith('1'): return f"+{digits}", None
+    return None, f"Digitos: {len(digits)}"
+
+def process_file_logic(df):
+    results = {"validos": [], "duplicados": [], "invalidos": []}
+    seen = {}
+    cols = [str(c).lower() for c in df.columns]
+    
+    # Identificar columnas
+    col_tel = df.columns[cols.index(next((c for c in cols if 'tel' in c or 'phone' in c), cols[0]))]
+    col_nom = df.columns[cols.index(next((c for c in cols if 'nom' in c or 'client' in c), cols[0]))]
+    
+    # Verificar si existe una columna de apellido
+    col_ape = None
+    if any('ape' in c or 'last' in c for c in cols):
+        col_ape = df.columns[cols.index(next((c for c in cols if 'ape' in c or 'last' in c)))]
+
+    for _, row in df.iterrows():
+        raw_val = row.get(col_tel, '')
+        phone, error = clean_us_phone(raw_val)
+        
+        nombre = str(row.get(col_nom, 'CLIENTE')).upper()
+        apellido = str(row.get(col_ape, '')) if col_ape else ""
+        
+        # Crear el item con el orden solicitado
+        item = {
+            "Nombre": nombre,
+            "Apellido": apellido.upper(),
+            "Telefono": phone if phone else str(raw_val)
+        }
+        
+        if not phone:
+            item["Motivo"] = error
+            results["invalidos"].append(item)
+        elif phone in seen:
+            item["Original"] = seen[phone]
+            results["duplicados"].append(item)
+        else:
+            seen[phone] = nombre
+            results["validos"].append(item)
+    return results
+
+--- FIN DEL ARCHIVO ---
+
+FILE_PATH: ./restaurar_database_wilmer.sh
+-------------------------------------------
+#!/bin/bash
+# Ruta del archivo
+DB_FILE="/home/nmiuc/ssll/cbh/spider_engine/database.py"
+
+# 1. Backup de seguridad (Protocolo Wilmer)
+cp "$DB_FILE" "${DB_FILE}.bak_limpio"
+echo "✅ Backup creado: database.py.bak_limpio"
+
+# 2. Reconstrucción total con indentación corregida al 100%
+cat << 'INNER_EOF' > "$DB_FILE"
+import mariadb
+import time
+import sys
+import os
+import importlib.util
+import random
+
+def get_db_connection():
+    try:
+        return mariadb.connect(
+            user="root", 
+            password="cygnus_root", 
+            host="127.0.0.1", 
+            port=3306, 
+            database="cygnus_db"
+        )
+    except:
+        return None
+
+def login_user(u, p):
+    if u == "admin" and p == "cygnus2025": return ("Wilmer",)
+    return None
+
+def get_account_config(phone_num):
+    conn = get_db_connection()
+    if not conn: return {}
+    cur = conn.cursor()
+    config = {}
+    try:
+        cur.execute("CREATE TABLE IF NOT EXISTS system_accounts (phone_num VARCHAR(20) PRIMARY KEY, api_key TEXT, session_id TEXT)")
+        cur.execute("SELECT api_key, session_id FROM system_accounts WHERE phone_num = %s", (phone_num,))
+        row = cur.fetchone()
+        if row: config = {'api_key': row[0], 'session_id': row[1]}
+    except: pass
+    finally:
+        if conn: conn.close()
+    return config
+
+def get_all_accounts():
+    conn = get_db_connection()
+    if not conn: return []
+    cur = conn.cursor()
+    try:
+        cur.execute("SELECT phone_num FROM system_accounts")
+        return [row[0] for row in cur.fetchall()]
+    except: return []
+    finally:
+        if conn: conn.close()
+
+def save_account_config(phone_num, api_key, session_id):
+    conn = get_db_connection()
+    if not conn: return False
+    if not session_id or not str(session_id).strip():
+        limpio = "".join(filter(str.isdigit, str(phone_num)))
+        session_id = f"sid_{limpio}"
+    cur = conn.cursor()
+    try:
+        cur.execute("""
+            INSERT INTO system_accounts (phone_num, api_key, session_id) 
+            VALUES (%s, %s, %s) 
+            ON DUPLICATE KEY UPDATE api_key=%s, session_id=%s
+        """, (phone_num, api_key, session_id, api_key, session_id))
+        conn.commit()
+        return True
+    except: return False
+    finally:
+        if conn: conn.close()
+
+def save_and_cross_data(campana_nombre, contactos):
+    conn = get_db_connection()
+    if not conn: return contactos, [], []
+    cur = conn.cursor()
+    final_list, dups_list, errs_list, vistos = [], [], [], set()
+    try:
+        cur.execute("CREATE TABLE IF NOT EXISTS reportes (id INT AUTO_INCREMENT PRIMARY KEY, campana VARCHAR(100), nombre_contacto VARCHAR(100), numero VARCHAR(20), fecha_envio DATETIME, estado VARCHAR(20))")
+        cur.execute("SELECT numero FROM reportes")
+        db_nums = {str(row[0]).strip() for row in cur.fetchall()}
+        for c in contactos:
+            p_raw = str(c.get("Telefono", c.get("telefono", ""))).strip()
+            limpio = "".join(filter(str.isdigit, p_raw))
+            if len(limpio) >= 10:
+                final = "+1" + limpio if len(limpio) == 10 else ("+" + limpio if limpio.startswith("1") else limpio)
+                if final in db_nums or final in vistos:
+                    dups_list.append(c)
+                else:
+                    vistos.add(final)
+                    nuevo_c = c.copy()
+                    nuevo_c["Telefono"] = final
+                    final_list.append(nuevo_c)
+        return final_list, dups_list, errs_list
+    except: return contactos, [], []
+    finally:
+        if conn: conn.close()
+
+def execute_real_send(campana, lista, url_video, mensaje_texto, placeholder, sender_num):
+    spider_path = "/app/spider_engine/spider.py"
+    if not os.path.exists(spider_path):
+        placeholder.error("❌ Error: No se halló el spider")
+        return
+    spec = importlib.util.spec_from_file_location("spider", spider_path)
+    spider = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(spider)
+    
+    acc_cfg = get_account_config(sender_num)
+    t_dyn = acc_cfg.get("api_key", "")
+    s_dyn = acc_cfg.get("session_id", f"sid_{str(sender_num).replace('+', '').strip()}")
+
+    if not t_dyn:
+        placeholder.error(f"❌ Error: El número {sender_num} no tiene API Key configurada.")
+        return
+
+    for i, contacto in enumerate(lista):
+        nombre = contacto.get('Nombre', 'Cliente')
+        numero = contacto.get('Telefono', '')
+        msg_final = f"Hola!\n\n{mensaje_texto}"
+        time.sleep(random.randint(5, 10))
+        try:
+            exito, respuesta = spider.main(numero, msg_final, url_video, t_dyn, s_dyn)
+            if exito:
+                conn = get_db_connection()
+                if conn:
+                    cur = conn.cursor()
+                    cur.execute("INSERT INTO reportes (campana, nombre_contacto, numero, fecha_envio, estado) VALUES (%s, %s, %s, NOW(), %s)", (campana, nombre, numero, 'Enviado'))
+                    conn.commit()
+                    conn.close()
+            else:
+                placeholder.error(f"❌ API Error en {numero}: {respuesta}")
+        except Exception as e:
+            placeholder.error(f"💥 Error al procesar {nombre}: {e}")
+    placeholder.success(f"✅ Campaña '{campana}' terminada.")
+INNER_EOF
+
+echo "🚀 Archivo restaurado. Ahora el sistema es estable y la indentación es correcta."
+
+--- FIN DEL ARCHIVO ---
+
+FILE_PATH: ./reset_db.sh
+-------------------------------------------
+#!/bin/bash
+# Script para limpiar datos de operación del Cygnus Hub sin borrar usuarios
+
+echo "🧹 Iniciando limpieza selectiva de la base de datos..."
+
+docker exec -it cbh_mariadb mariadb -u root -pcygnus_root cygnus_db -e "
+SET FOREIGN_KEY_CHECKS = 0;
+TRUNCATE TABLE envios;
+TRUNCATE TABLE destinatarios;
+TRUNCATE TABLE campanas;
+SET FOREIGN_KEY_CHECKS = 1;
+"
+
+echo "✅ Se han borrado:"
+echo "   - Historial de envíos"
+echo "   - Lista de destinatarios"
+echo "   - Nombres de campañas"
+echo "------------------------------------------------"
+echo "🛡️  TABLA DE USUARIOS PROTEGIDA: Tu acceso sigue activo."
+
+--- FIN DEL ARCHIVO ---
+
+FILE_PATH: ./negrear_final.py
+-------------------------------------------
+import requests
+import mysql.connector
+
+TOKEN = "3242e0a0cb4a33f4e62ef6769c962a664b4a50cefb152aab2784441621d5b3a3"
+# Probamos el endpoint estándar de blacklist para esta API
+URL_BAJAS = "https://www.wasenderapi.com/api/blacklist"
+
+def negrear():
+    print(f"🚀 Iniciando acción NEGREADAR en CygnusBroadcast...")
+    headers = {"Authorization": f"Bearer {TOKEN}"}
+    
+    try:
+        r = requests.get(URL_BAJAS, headers=headers, timeout=15)
+        print(f"📡 Estado API: {r.status_code}")
+        
+        if r.status_code == 200:
+            data = r.json()
+            # La API suele devolver una lista de objetos o números
+            numeros = data if isinstance(data, list) else data.get('data', [])
+            
+            if not numeros:
+                print("⚠️ No hay números nuevos para negrear.")
+                return
+
+            print(f"✅ Se encontraron {len(numeros)} números.")
+            
+            # Conexión a DB
+            conn = mysql.connector.connect(
+                host="cbh_mariadb",
+                user="root",
+                password="cygnus_root",
+                database="cygnus_db"
+            )
+            cur = conn.cursor()
+            
+            for item in numeros:
+                # Extraemos el número (dependiendo de si viene como string o dict)
+                num = item.get('phone') if isinstance(item, dict) else str(item)
+                cur.execute("INSERT IGNORE INTO blacklist (numero) VALUES (%s)", (num,))
+            
+            conn.commit()
+            print(f"✨ ¡Proceso completado! Base de datos actualizada.")
+            cur.close()
+            conn.close()
+        else:
+            print(f"❌ Error API: {r.text}")
+            
+    except Exception as e:
+        print(f"❌ Error: {e}")
+
+if __name__ == "__main__":
+    negrear()
+
+--- FIN DEL ARCHIVO ---
+
+--- ESTRUCTURA DE MARIA DB (TABLAS ACTUALES) ---
+Tables_in_cygnus_db
+blacklist
+blacklist_bak
+campanas
+cuentas_config
+destinatarios
+envios
+reportes
+system_accounts
+system_config
+usuarios
+Field	Type	Null	Key	Default	Extra
+id	int(11)	NO	PRI	NULL	auto_increment
+telefono	varchar(20)	YES	UNI	NULL	
+nombre	varchar(255)	YES		NULL	

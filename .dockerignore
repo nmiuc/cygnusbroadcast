@@ -1,0 +1,7 @@
+data
+data/
+mariadb_store
+mariadb_store/
+.env
+Dockerfile
+docker-compose.yml
