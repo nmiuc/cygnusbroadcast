@@ -5,6 +5,7 @@
 *.deb
 *.bak*
 *.old
+archivo_historico/
 
 # Bloqueo de datos operativos y temporales
 data/
