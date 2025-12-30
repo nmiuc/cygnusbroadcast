@@ -1,9 +1,12 @@
+# Bloqueo de archivos pesados y binarios
 *.sql
 *.tar.gz
 *.tar
-*.bak*
 *.deb
+*.bak*
 *.old
+
+# Bloqueo de datos operativos y temporales
 data/
 db_data/
 logs/
