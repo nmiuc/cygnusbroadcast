@@ -2,11 +2,11 @@
 *.tar.gz
 *.tar
 *.bak*
-*.py.funcional
-*.py.seguro
+*.deb
+*.old
 data/
 db_data/
 logs/
 logs_operativos/
-.env
 __pycache__/
+.env
