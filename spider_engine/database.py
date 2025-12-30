@@ -1,35 +1,15 @@
 import mariadb
 import sys, logging, time, random, os
-from spider_engine.spider import main as spider_send
-
-# --- LOGS ---
-LOG_DIR = '/app/logs_operativos'
-if not os.path.exists(LOG_DIR): os.makedirs(LOG_DIR)
-logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(message)s',
-    handlers=[logging.FileHandler(os.path.join(LOG_DIR, 'operaciones.log')), logging.StreamHandler(sys.stdout)])
-logger = logging.getLogger('CygnusDB')
+from datetime import datetime, timedelta
 
 def get_db_connection():
     return mariadb.connect(user='root', password='cygnus_root', host='cbh_mariadb', port=3306, database='cygnus_db', autocommit=True)
 
-# --- USUARIOS (RESTAURADOS) ---
+# --- USUARIOS ---
 def login_user(u, p):
     conn = get_db_connection(); cur = conn.cursor()
     cur.execute('SELECT usuario, rol, oficina FROM usuarios WHERE usuario=%s AND password=%s', (u, p))
     res = cur.fetchone(); conn.close(); return res
-
-def get_all_users():
-    conn = get_db_connection(); cur = conn.cursor()
-    cur.execute('SELECT usuario, nombre, rol, oficina FROM usuarios'); res = cur.fetchall()
-    conn.close(); return res
-
-def save_user(u, p, n, r, o):
-    conn = get_db_connection(); cur = conn.cursor()
-    if p == '':
-        cur.execute('UPDATE usuarios SET nombre=%s, rol=%s, oficina=%s WHERE usuario=%s', (n, r, o, u))
-    else:
-        cur.execute('INSERT INTO usuarios (usuario, password, nombre, rol, oficina) VALUES (%s,%s,%s,%s,%s) ON DUPLICATE KEY UPDATE password=%s, nombre=%s, rol=%s, oficina=%s', (u, p, n, r, o, p, n, r, o))
-    conn.close(); return True
 
 # --- CUENTAS ---
 def get_all_accounts_full():
@@ -49,6 +29,18 @@ def save_account_config(num, key, sid, name=None):
     cur.execute('INSERT INTO system_accounts (phone_num, api_key, session_id, account_name) VALUES (%s,%s,%s,%s) ON DUPLICATE KEY UPDATE api_key=%s, session_id=%s, account_name=%s', (num, key, sid, name, key, sid, name))
     conn.close()
 
+# --- LÓGICA DE VOLUMEN (30-40 MSG ALEATORIOS) ---
+# [2025-12-30 17:10] Regla Wilmer: Límite dinámico para evitar patrones.
+def check_emisor_limit(emisor):
+    conn = get_db_connection(); cur = conn.cursor()
+    hace_una_hora = datetime.now() - timedelta(hours=1)
+    cur.execute("SELECT COUNT(*) FROM cola_envios WHERE sender_num=%s AND estado='ENVIADO' AND actualizado_at > %s", (emisor, hace_una_hora))
+    count = cur.fetchone()[0]
+    conn.close()
+    
+    limite_seguro = random.randint(30, 40)
+    return (count >= limite_seguro), limite_seguro
+
 # --- CAMPAÑAS Y COLA ---
 def register_campaign_to_queue(nombre, emisor, api_key, video, lista_destinatarios, dups=0, bajas=0):
     conn = get_db_connection(); cur = conn.cursor()
@@ -57,12 +49,11 @@ def register_campaign_to_queue(nombre, emisor, api_key, video, lista_destinatari
                    (nombre, emisor, api_key, len(lista_destinatarios), dups, bajas))
         camp_id = cur.lastrowid
         for d in lista_destinatarios:
-            # Aquí se guarda el mensaje ya personalizado con Saludo + Nombre + Cierre
             cur.execute("INSERT INTO cola_envios (campana_id, sender_num, numero, nombre_contacto, mensaje, url_video, estado) VALUES (%s, %s, %s, %s, %s, %s, 'ESPERA')",
                        (camp_id, emisor, d['numero'], d.get('Nombre', 'Cliente'), d['mensaje_final'], video))
         return camp_id
     except Exception as e:
-        logger.error(f"Error DB: {e}"); return None
+        return None
     finally: conn.close()
 
 def save_and_cross_data(datos):
