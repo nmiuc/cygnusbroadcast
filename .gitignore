@@ -1,16 +1,7 @@
-# Bloqueo de archivos pesados y binarios
-*.sql
-*.tar.gz
-*.tar
-*.deb
-*.bak*
-*.old
-archivo_historico/
-
-# Bloqueo de datos operativos y temporales
-data/
-db_data/
-logs/
-logs_operativos/
+respaldos_bd/
+*.bak
 __pycache__/
 .env
+*.sql
+!database_structure.sql
+data/

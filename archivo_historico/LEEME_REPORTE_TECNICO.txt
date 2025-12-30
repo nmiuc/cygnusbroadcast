@@ -1,0 +1,17 @@
+REPORTE DE ESTABILIZACIÓN - PROYECTO CBH
+Fecha: 2025-12-29 09:25
+Identificador: RESPALDO_EMERGENCIA_CLIENTE
+
+DESCRIPCIÓN DEL ERROR:
+Se detectó un fallo en el motor de envíos (Worker) debido a una 'Inconsistencia de Payload'. 
+El sistema intentaba autenticarse ante la API de Wasender utilizando el número del remitente 
+en lugar del Token de Autorización Bearer. Esto generó rechazos 401/400 constantes.
+
+CAMBIOS REALIZADOS:
+1. Rollback a la versión 'FUNCIONAL_ESTABLE' de spider.py y main.py.
+2. Saneamiento de database.py para corregir errores de indentación (Python IndentationError).
+3. Implementación de una capa de seguridad para el Token API fuera de la base de datos (.env_config).
+4. Limpieza de caché de RAM (__pycache__) para eliminar conflictos de módulos.
+
+ESTADO ACTUAL:
+Sistema restaurado a base limpia. Se requiere validación de sesión activa en Wasender.
