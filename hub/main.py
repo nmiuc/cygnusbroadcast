@@ -2,7 +2,7 @@ import streamlit as st
 import pandas as pd
 import sys
 import os
-import importlib
+import time
 from auth import show_login
 
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
@@ -14,8 +14,6 @@ st.markdown("<style>header {visibility: hidden;} .stApp {margin-top: -100px !imp
 
 if 'logged_in' not in st.session_state:
     st.session_state.logged_in = False
-if 'lista_procesada' not in st.session_state:
-    st.session_state.lista_procesada = []
 
 if not st.session_state.logged_in:
     show_login()
@@ -25,233 +23,83 @@ else:
         if os.path.exists(logo_path): st.image(logo_path, width=200)
         
         st.markdown("---")
-        # Blindaje Wilmer: Control de acceso por Rol
         u_rol = str(st.session_state.get("user_rol", "VIEWER")).strip().upper()
-        opciones = ["Lanzar Campaña"]
+        opciones = ["Lanzar Campaña", "📊 Monitoreo"]
         if u_rol == "ADMINISTRADOR":
-            opciones.append("Configuración")
+            opciones.append("🛠️ Configuración")
         
         menu = st.radio("MENÚ PRINCIPAL", opciones, index=0)
         st.markdown("---")
         
         if menu == "Lanzar Campaña":
-            # Cargamos las cuentas para el selector del emisor
             cuentas = db.get_all_accounts()
             tel_sel = st.selectbox("📱 Seleccionar Número Emisor", cuentas if cuentas else ["No hay cuentas"])
-            
             video_url = st.text_input("URL Video")
-            if video_url: st.video(video_url.strip())
             mensaje = st.text_area("Cuerpo del Mensaje", height=300)
             uploaded_file = st.file_uploader("Subir Destinatarios", type=["csv", "xlsx"])
-            btn_enviar = st.button("🚀 INICIAR CAMPAÑA", use_container_width=True)
+            btn_enviar = st.button("🚀 ENVIAR A COLA", use_container_width=True)
 
     if menu == "Lanzar Campaña":
-        st.title("CygnusBroadcast")
+        st.title("Lanzar Nueva Campaña")
         if uploaded_file:
-            
             df = pd.read_csv(uploaded_file) if uploaded_file.name.endswith('.csv') else pd.read_excel(uploaded_file)
-            
-            # --- CANDADO DE SEGURIDAD WILMER ---
-            u_rol = st.session_state.get('user_rol', 'VIEWER')
-            u_off = st.session_state.get('user_off', '')
-            
-            if u_rol == 'OPERADOR' and u_off:
-                total_inicial = len(df)
-                # Filtramos el DataFrame antes de cualquier otra operación
-                df = df[df['Oficina'].astype(str).str.upper() == str(u_off).upper()]
-                descartados = total_inicial - len(df)
-                if descartados > 0:
-                    st.warning(f"🛡️ Seguridad: Se han filtrado {descartados} registros ajenos a tu oficina ({u_off}).")
-            # -----------------------------------
-            
-            # Previsualización aislada (Wilmer)
-            lista, l_dups, l_errs = [], [], []
-            st.session_state.lista_procesada = lista
-
-            st.subheader("Monitor de Campaña")
+            st.subheader("Monitor de Campaña (Previsualización)")
             col1, col2, col3, col4 = st.columns(4)
-            col1.metric("Total", len(df))
-            col2.metric("Estado", "Vista Previa")
-            col3.metric("Registros", len(df))
-            col4.metric("Descartados", len(l_errs))
-            
-            cols_mostrar = [c for c in ["Nombre", "Apellido", "Telefono", "Oficina", "Motivo"] if c in df.columns]
-            st.dataframe(df[cols_mostrar].astype(str), use_container_width=True, hide_index=True)
+            col1.metric("Total registros", len(df))
+            col2.metric("Estado", "Listo")
+            st.dataframe(df, use_container_width=True, hide_index=True)
             
             if btn_enviar:
-                if not video_url or not mensaje:
-                    st.error('❌ Falta video o mensaje.')
-                elif tel_sel == 'No hay cuentas':
-                    st.error('❌ Debes configurar una cuenta primero.')
+                if not mensaje or tel_sel == 'No hay cuentas':
+                    st.error('❌ Revisa el mensaje y la cuenta emisora.')
                 else:
-                    with st.spinner('Procesando datos y enviando...'):
-                        # Guardado real solo al confirmar
-                        lista_final, _, _ = db.save_and_cross_data('Campaña ' + u_off, df.to_dict('records'))
-                        msg_final = f'{mensaje}' + chr(10) + chr(10) + 'Para detener estos mensajes, responda: DETENER'
-                        placeholder = st.empty()
-                        db.execute_real_send('Campaña Wilmer', lista_final, video_url, msg_final, placeholder, tel_sel)
-    elif menu == "Configuración":
+                    with st.spinner('Registrando en cola...'):
+                        key_asociada = db.get_account_key(tel_sel)
+                        lista_final, _, _ = db.save_and_cross_data('Campaña', df.to_dict('records'))
+                        u_off = st.session_state.get('user_off', 'Gral')
+                        nombre_campana = f"Camp_{u_off}_{time.strftime('%H%M%S')}"
+                        id_camp = db.register_campaign_to_queue(nombre_campana, tel_sel, key_asociada, video_url, mensaje, lista_final)
+                        if id_camp:
+                            st.success(f"✅ Campaña registrada con ID: {id_camp}")
+                            st.balloons()
+
+    elif menu == "📊 Monitoreo":
+        st.title("📊 Monitor de Envíos")
+        conn = db.get_db_connection()
+        df_c = pd.read_sql("SELECT id, nombre, emisor_asociado, total_mensajes, procesados, exitosos, fallidos, estado FROM campanas ORDER BY creado_at DESC LIMIT 10", conn)
+        conn.close()
+        if df_c.empty:
+            st.info("No hay campañas.")
+        else:
+            for _, row in df_c.iterrows():
+                with st.expander(f"Campaña: {row['nombre']} | Emisor: {row['emisor_asociado']} | {row['estado']}", expanded=True):
+                    prog = row['procesados']/row['total_mensajes'] if row['total_mensajes']>0 else 0
+                    st.progress(prog)
+                    st.write(f"Progreso: {row['procesados']}/{row['total_mensajes']} (✅ {row['exitosos']} | ❌ {row['fallidos']})")
+
+    elif menu == "🛠️ Configuración":
         st.title("Configuración del Sistema")
-        tab_bajas, tab_api, tab_users = st.tabs(["Gestión de Exclusiones", "Credenciales", "Usuarios y Roles"])
+        t1, t2, t3 = st.tabs(["🛡️ Cuentas Wasender", "👥 Usuarios", "🚫 Blacklist"])
         
-        with tab_bajas:
-            st.subheader("Lista de Números Excluidos")
-            try:
-                conn = db.get_db_connection()
-                if conn:
-                    df_bl = pd.read_sql("SELECT numero, fecha_baja FROM blacklist ORDER BY fecha_baja DESC", conn)
-                    conn.close()
-                    if not df_bl.empty:
-                        df_bl["Seleccionar"] = False
-                        df_bl = df_bl[["Seleccionar", "numero", "fecha_baja"]]
-                        edited_df = st.data_editor(df_bl, hide_index=True, use_container_width=True)
-                        
-                        if st.button("🔄 Reincorporar Seleccionados"):
-                            seleccionados = edited_df[edited_df["Seleccionar"] == True]["numero"].tolist()
-                            if seleccionados:
-                                if db.delete_from_blacklist(seleccionados):
-                                    st.success(f"✅ {len(seleccionados)} números reincorporados exitosamente.")
-                                    st.rerun()
-                                else:
-                                    st.error("❌ Error al intentar eliminar de la lista.")
-                            else:
-                                st.warning("⚠️ Por favor, selecciona al menos un número.")
+        with t1:
+            st.subheader("Gestión de Cuentas")
+            conn = db.get_db_connection(); df_acc = pd.read_sql("SELECT phone_num, api_key FROM system_accounts", conn); conn.close()
+            st.dataframe(df_acc, use_container_width=True)
+            with st.expander("➕ Agregar/Actualizar Cuenta"):
+                nt = st.text_input("Número (+...)")
+                nk = st.text_input("API Key", type="password")
+                if st.button("Guardar Cuenta"):
+                    db.save_account_config(nt, nk, f"sid_{nt}")
+                    st.success("Cuenta guardada"); st.rerun()
 
-                    else: st.info("No hay exclusiones registradas.")
-            except Exception as e: st.error(f"Error: {e}")
-
-        with tab_api:
-            st.subheader("🛡️ Gestión de Cuentas Wasender")
-            conn = db.get_db_connection()
-            df_acc = pd.read_sql("SELECT phone_num, api_key, session_id FROM system_accounts", conn)
-            conn.close()
-            
-            opciones = ["Seleccione..."] + df_acc['phone_num'].tolist() if not df_acc.empty else ["Seleccione..."]
-            tel_config = st.selectbox("📞 Seleccionar Cuenta para editar:", opciones)
-            
-            if tel_config != "Seleccione...":
-                row = df_acc[df_acc['phone_num'] == tel_config].iloc[0]
-                st.info(f"**Cuenta activa:** {tel_config}")
-
-            st.markdown("---")
-            with st.expander("➕ AGREGAR / ACTUALIZAR CUENTA"):
-                n_tel = st.text_input("Número (+...)")
-                n_key = st.text_input("API Key", type="password")
-                n_sid = st.text_input("ID Sesión (Opcional, se genera sid_numero si queda vacío)", value="")
-                if st.button("🚀 Guardar Configuración"):
-                    if n_tel and n_key:
-                        db.save_account_config(n_tel, n_key, n_sid)
-                        st.success("✅ Cuenta guardada correctamente.")
-                        st.rerun()
-
-
-        
-        with tab_users:
-            st.subheader('👥 Gestión de Usuarios')
-            st.markdown('<style>.stTextInput>div>div>input, .stSelectbox>div>div>div {background-color: white !important; color: black !important;}</style>', unsafe_allow_html=True)
-            
+        with t2:
+            st.subheader("Gestión de Usuarios")
             u_data = db.get_all_users()
-            if u_data:
-                df_u = pd.DataFrame(u_data, columns=['Usuario', 'Nombre', 'Rol', 'Oficina'])
-                st.dataframe(df_u, use_container_width=True, hide_index=True)
-            
-            # Línea de control modesta
-            c_mod1, c_mod2 = st.columns([1, 3])
-            show_add = c_mod1.button("➕ Agregar", use_container_width=True)
-            user_to_manage = c_mod2.selectbox("🔍 Gestionar usuario existente:", [u[0] for u in u_data if u[0] != 'admin'], index=None, placeholder="Seleccione para editar o eliminar...", key="gestor_u")
+            st.dataframe(pd.DataFrame(u_data, columns=['Usuario', 'Nombre', 'Rol', 'Oficina']), use_container_width=True)
 
-            # --- LÓGICA: AGREGAR NUEVO ---
-            if show_add:
-                st.session_state.modo_usuario = 'crear'
-            if user_to_manage:
-                st.session_state.modo_usuario = 'gestionar'
-
-            if 'modo_usuario' in st.session_state:
-                st.markdown("---")
-                
-                # FORMULARIO DE CREACIÓN
-                if st.session_state.modo_usuario == 'crear':
-                    st.info("📝 Registro de Nuevo Usuario")
-                    c1, c2 = st.columns(2)
-                    nu = c1.text_input("Usuario (Login)")
-                    np = c2.text_input("Contraseña", type="password")
-                    nn = c1.text_input("Nombre Completo")
-                    
-                    off_list = ['DELAWARE', 'FLORIDA', 'MANASSAS', 'NORFOLK', 'SPRINGFIELD', 'WOODBRIDGE', 'TODAS']
-                    rol_list = ['ADMINISTRADOR', 'OPERADOR', 'VIEWER']
-                    
-                    nr = c2.selectbox("Rol", rol_list)
-                    no = st.selectbox("Oficina", off_list)
-                    
-                    if st.button("💾 Guardar Nuevo Usuario"):
-                        if nu and np and nn and nr and no:
-                            if db.save_user(nu, np, nn, nr, no):
-                                st.success(f"✅ Usuario {nu} creado.")
-                                del st.session_state.modo_usuario
-                                st.rerun()
-                        else:
-                            st.error("⚠️ Todos los campos son obligatorios.")
-
-                # FORMULARIO DE GESTIÓN (EDITAR/ELIMINAR)
-                elif st.session_state.modo_usuario == 'gestionar' and user_to_manage:
-                    u_info = [u for u in u_data if u[0] == user_to_manage][0]
-                    st.warning(f"🛠️ Gestionando a: **{user_to_manage}**")
-                    
-                    col_btn1, col_btn2, col_btn3 = st.columns(3)
-                    
-                    if col_btn1.button("🔑 Clave", use_container_width=True):
-                        st.session_state.sub_accion = 'pass'
-                    
-                    if col_btn2.button("✏️ Perfil", use_container_width=True):
-                        st.session_state.sub_accion = 'perfil'
-                    
-                    if col_btn3.button("🗑️ Eliminar", use_container_width=True):
-                        if db.delete_user(user_to_manage):
-                            st.success(f"🚫 {user_to_manage} eliminado.")
-                            if 'modo_usuario' in st.session_state: del st.session_state.modo_usuario
-                            if 'gestor_u' in st.session_state: del st.session_state.gestor_u
-                            st.rerun()
-
-                    
-                    if st.session_state.get('sub_accion') == 'perfil':
-                        st.markdown("---")
-                        st.info(f"📋 Editando Perfil de {user_to_manage}")
-                        u_info = [u for u in u_data if u[0] == user_to_manage][0]
-                        
-                        off_list = ['DELAWARE', 'FLORIDA', 'MANASSAS', 'NORFOLK', 'SPRINGFIELD', 'WOODBRIDGE', 'TODAS']
-                        rol_list = ['ADMINISTRADOR', 'OPERADOR', 'VIEWER']
-                        
-                        c_ed1, c_ed2 = st.columns(2)
-                        # Pre-seleccionamos los valores actuales
-                        new_r = c_ed1.selectbox("Nuevo Rol", rol_list, index=rol_list.index(u_info[2]) if u_info[2] in rol_list else 0)
-                        new_o = c_ed2.selectbox("Nueva Oficina", off_list, index=off_list.index(u_info[3]) if u_info[3] in off_list else 0)
-                        
-                        if st.button("💾 Actualizar Perfil"):
-                            # Usamos la contraseña vacía "" porque el motor ya sabe mantener la anterior
-                            if db.save_user(user_to_manage, "", u_info[1], new_r, new_o):
-                                st.success("✅ Perfil actualizado.")
-                                for key in ['modo_usuario', 'gestor_u', 'sub_accion']:
-                                    if key in st.session_state: del st.session_state[key]
-                                st.rerun()
-
-                    if st.session_state.get('sub_accion') == 'pass':
-                        st.markdown("---")
-                        cp1, cp2 = st.columns(2)
-                        p1 = cp1.text_input("Nueva Contraseña", type="password")
-                        p2 = cp2.text_input("Confirmar Contraseña", type="password")
-                        
-                        
-                        if st.button("✅ Confirmar Cambio de Clave"):
-                            if p1 == p2 and p1:
-                                if db.save_user(user_to_manage, p1, u_info[1], u_info[2], u_info[3]):
-                                    st.success(f"✅ Contraseña de {user_to_manage} actualizada con éxito.")
-                                    if 'sub_accion' in st.session_state: del st.session_state.sub_accion
-                                    if 'modo_usuario' in st.session_state: del st.session_state.modo_usuario
-                                    if 'gestor_u' in st.session_state: del st.session_state.gestor_u
-                                    st.rerun()
-                            else:
-                                st.error("❌ Las contraseñas no coinciden o están vacías.")
-
-
+        with t3:
+            st.subheader("Números en Blacklist")
+            conn = db.get_db_connection(); df_bl = pd.read_sql("SELECT numero, fecha_baja FROM blacklist", conn); conn.close()
+            st.dataframe(df_bl, use_container_width=True)
 
 st.markdown("<center style='opacity:0.6; font-size: 0.85rem;'>© 2025 Cygnus, Robots & Humans, LLC</center>", unsafe_allow_html=True)

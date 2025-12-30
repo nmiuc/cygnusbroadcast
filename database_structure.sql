@@ -72,6 +72,14 @@ DROP TABLE IF EXISTS `campanas`;
 CREATE TABLE `campanas` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `nombre` varchar(255) DEFAULT NULL,
+  `emisor_asociado` varchar(20) DEFAULT NULL,
+  `api_key_usada` text DEFAULT NULL,
+  `total_mensajes` int(11) DEFAULT 0,
+  `procesados` int(11) DEFAULT 0,
+  `exitosos` int(11) DEFAULT 0,
+  `fallidos` int(11) DEFAULT 0,
+  `estado` varchar(20) DEFAULT 'PENDIENTE',
+  `creado_at` timestamp NULL DEFAULT current_timestamp(),
   PRIMARY KEY (`id`),
   UNIQUE KEY `nombre` (`nombre`)
 ) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
@@ -96,8 +104,11 @@ CREATE TABLE `cola_envios` (
   `usuario` varchar(50) DEFAULT NULL,
   `estado` varchar(20) DEFAULT 'ESPERA',
   `creado_at` timestamp NULL DEFAULT current_timestamp(),
-  PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=52 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+  `campana_id` int(11) DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `campana_id` (`campana_id`),
+  KEY `estado` (`estado`)
+) ENGINE=InnoDB AUTO_INCREMENT=54 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -275,4 +286,4 @@ CREATE TABLE `usuarios` (
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*M!100616 SET NOTE_VERBOSITY=@OLD_NOTE_VERBOSITY */;
 
--- Dump completed on 2025-12-30 18:09:58
+-- Dump completed on 2025-12-30 18:46:20
