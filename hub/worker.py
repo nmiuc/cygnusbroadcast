@@ -25,13 +25,11 @@ def procesar_colas():
             
             for camp in campanas:
                 em = camp['emisor_asociado']
-                
                 if db.esta_pausado(em):
-                    logger.warning(f"⏸️ Emisor {em} pausado temporalmente. Saltando.")
+                    logger.warning(f"⏸️ Emisor {em} pausado por errores. Saltando.")
                     continue
 
                 res_lim = db.check_emisor_limit(em)
-                # Manejo robusto de la tupla (Auditado)
                 en_limite, c_h, c_d = res_lim if len(res_lim) == 3 else (res_lim[0], res_lim[1], 0)
                 
                 if en_limite:
@@ -48,7 +46,6 @@ def procesar_colas():
                         conn.commit(); continue
 
                     cur.execute("UPDATE cola_envios SET estado='ENVIANDO' WHERE id=%s", (msg['id'],)); conn.commit()
-                    
                     try:
                         exito, resp = spider_send(msg['numero'], msg['mensaje'], msg['url_video'], camp['api_key_usada'])
                         st = 'ENVIADO' if exito else 'ERROR'

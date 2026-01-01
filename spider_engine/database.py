@@ -4,18 +4,16 @@ from datetime import datetime
 def get_db_connection():
     return mariadb.connect(user='root', password='cygnus_root', host='cbh_mariadb', port=3306, database='cygnus_db', autocommit=True)
 
+# --- LÓGICA DE AUDITORÍA Y LÍMITES (V3.7) ---
 def check_emisor_limit(emisor):
     conn = get_db_connection()
     if not conn: return (True, 0, 0)
     cur = conn.cursor()
     try:
-        # Límite Horario
         cur.execute("SELECT COUNT(*) FROM cola_envios WHERE sender_num=%s AND estado='ENVIADO' AND actualizado_at > NOW() - INTERVAL 1 HOUR", (emisor,))
         c_h = cur.fetchone()[0]
-        # Límite Diario (800 msgs)
         cur.execute("SELECT COUNT(*) FROM cola_envios WHERE sender_num=%s AND estado='ENVIADO' AND DATE(actualizado_at) = CURDATE()", (emisor,))
         c_d = cur.fetchone()[0]
-        # Retornamos tupla de 3 para el nuevo worker
         return (c_h >= 40 or c_d >= 800, c_h, c_d)
     except: return (True, 0, 0)
     finally: conn.close()
@@ -41,11 +39,23 @@ def esta_pausado(emisor):
         return cur.fetchone() is not None
     finally: conn.close()
 
-# Funciones para la UI de Streamlit
+# --- FUNCIONES PARA LA UI (main.py) ---
 def login_user(u, p):
     conn = get_db_connection(); cur = conn.cursor()
     cur.execute('SELECT usuario, rol, oficina FROM usuarios WHERE usuario=%s AND password=%s', (u, p))
     res = cur.fetchone(); conn.close(); return res
+
+def get_all_accounts_full():
+    conn = get_db_connection(); cur = conn.cursor()
+    cur.execute('SELECT phone_num, api_key, account_name, oficina FROM system_accounts')
+    res = cur.fetchall(); conn.close()
+    return [{"phone": r[0], "key": r[1], "name": r[2], "oficina": r[3]} for r in res]
+
+def get_account_info(phone_num):
+    conn = get_db_connection(); cur = conn.cursor()
+    cur.execute('SELECT api_key, account_name FROM system_accounts WHERE phone_num=%s', (phone_num,))
+    res = cur.fetchone(); conn.close()
+    return res if res else (None, None)
 
 def register_campaign_to_queue(nombre, emisor, api_key, video, lista_destinatarios, dups=0, bajas=0):
     conn = get_db_connection(); cur = conn.cursor()
@@ -57,3 +67,17 @@ def register_campaign_to_queue(nombre, emisor, api_key, video, lista_destinatari
         return camp_id
     except: return None
     finally: conn.close()
+
+def save_and_cross_data(datos):
+    conn = get_db_connection(); cur = conn.cursor()
+    cur.execute("SELECT numero FROM blacklist"); bl = {r[0] for r in cur.fetchall()}; conn.close()
+    vistos, lista_final, dups, bajas_count = set(), [], 0, 0
+    for d in datos:
+        num_raw = d.get('Telefono') or d.get('telefono') or d.get('Number')
+        if num_raw:
+            num_clean = ''.join(filter(str.isdigit, str(num_raw)))
+            if len(num_clean) == 10: num_clean = '1' + num_clean
+            if num_clean in bl: bajas_count += 1; continue
+            if num_clean in vistos: dups += 1; continue
+            vistos.add(num_clean); d['numero'] = num_clean; lista_final.append(d)
+    return lista_final, dups, bajas_count
