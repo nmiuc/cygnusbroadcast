@@ -1,15 +1,11 @@
 #!/bin/bash
-echo "🛡️ Iniciando Orquestador Cygnus V3.2..."
+echo "🛡️ Iniciando Orquestador Cygnus V3.8..."
 
-# 1. Limpieza de procesos previos (Zombies)
-pkill -f python3
+# 1. Lanzar el Worker Multihilo en segundo plano
+export PYTHONPATH=$PYTHONPATH:/app
+python3 /app/hub/worker_v38.py > /app/hub/worker.log 2>&1 &
+echo "🚀 Pentágono (Worker V3.8) lanzado en segundo plano."
 
-# 2. Webhook (Puerto 7502)
-python3 /app/hub/webhook_receiver.py > /app/webhook.log 2>&1 &
-
-# 3. Worker (Motor de envíos)
-python3 /app/hub/worker.py > /app/worker.log 2>&1 &
-
-# 4. Streamlit (Interfaz Principal)
-echo "🖥️ Sistema operativo. Revisando worker.log..."
-exec streamlit run /app/hub/main.py --server.port 7501 --server.address 0.0.0.0
+# 2. Lanzar la Interfaz Web (Streamlit) en primer plano
+# Esto mantiene el contenedor vivo
+streamlit run /app/hub/main.py --server.port 7501 --server.address 0.0.0.0
