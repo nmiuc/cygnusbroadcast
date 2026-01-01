@@ -1,0 +1,214 @@
+=== DIAGNÓSTICO COMPLETO DEL PROYECTO CBH ===
+Fecha: Wed Dec 31 22:22:58 EST 2025
+
+=== 1. Archivos de compose ===
+Archivos en el directorio actual:
+-rw-rw-r--  1 nmiuc nmiuc   634 Dec 31 21:21 docker-compose.yml
+
+--- Contenido de docker-compose.yml ---
+services:
+  mariadb:
+    image: mariadb:latest
+    container_name: cbh_mariadb
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: cygnus_root
+      MYSQL_DATABASE: cygnus_db
+    volumes:
+      - ./data/mysql:/var/lib/mysql
+    network_mode: host
+
+  app:
+    build: .
+    container_name: cbh_hub
+    restart: always
+    volumes:
+      - .:/app
+    network_mode: host
+    environment:
+      - DB_HOST=127.0.0.1
+      - DB_NAME=cygnus_db
+      - DB_USER=root
+      - DB_PASSWORD=cygnus_root
+    depends_on:
+      - mariadb
+    # ESTO ACTIVA EL FILTRO, EL ENVÍO Y LA WEB AUTOMÁTICAMENTE
+    command: /app/hub/entrypoint.sh
+
+=== 2. Estado de contenedores (docker compose ps) ===
+NAME          IMAGE            COMMAND                  SERVICE   CREATED             STATUS          PORTS
+cbh_hub       cbh-app          "/app/hub/entrypoint…"   app       About an hour ago   Up 33 minutes   
+cbh_mariadb   mariadb:latest   "docker-entrypoint.s…"   mariadb   3 hours ago         Up 2 hours      
+
+=== 3. Todos los contenedores relacionados con cbh ===
+7f8afa72388e   cbh-app                               "/app/hub/entrypoint…"   About an hour ago   Up 33 minutes                                                                                                                                         cbh_hub
+b91872b94254   mariadb:latest                        "docker-entrypoint.s…"   3 hours ago         Up 2 hours                                                                                                                                            cbh_mariadb
+2843e612ce0d   cbh-app                               "streamlit run /app/…"   2 days ago          Exited (0) 3 hours ago                                                                                                                                historico_2
+
+=== 4. Logs del contenedor cbh_hub (últimas 200 líneas) ===
+🛡️ Iniciando Orquestador Cygnus V3...
+🖥️ Interfaz Web lista en puerto 7501
+Traceback (most recent call last):
+  File "/app/hub/worker.py", line 1, in <module>
+    import mysql.connector
+ModuleNotFoundError: No module named 'mysql'
+Traceback (most recent call last):
+  File "/app/hub/webhook_receiver.py", line 1, in <module>
+    from flask import Flask, request, jsonify
+ModuleNotFoundError: No module named 'flask'
+
+Collecting usage statistics. To deactivate, set browser.gatherUsageStats to false.
+
+
+  You can now view your Streamlit app in your browser.
+
+  URL: http://0.0.0.0:7501
+
+  Stopping...
+🛡️ Iniciando Orquestador Cygnus V3...
+🖥️ Interfaz Web lista en puerto 7501
+ * Serving Flask app 'webhook_receiver'
+ * Debug mode: off
+INFO:werkzeug:[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:7502
+ * Running on http://10.1.1.11:7502
+INFO:werkzeug:[33mPress CTRL+C to quit[0m
+
+Collecting usage statistics. To deactivate, set browser.gatherUsageStats to false.
+
+
+  You can now view your Streamlit app in your browser.
+
+  URL: http://0.0.0.0:7501
+
+2026-01-01 02:27:28.932 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-01-01 02:27:31.216 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+  Stopping...
+🛡️ Iniciando Orquestador Cygnus V3...
+🖥️ Ecosistema listo. Interfaz: 7501 | Webhook: 7502
+ * Serving Flask app 'webhook_receiver'
+ * Debug mode: off
+INFO:werkzeug:[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:7502
+ * Running on http://10.1.1.11:7502
+INFO:werkzeug:[33mPress CTRL+C to quit[0m
+
+Collecting usage statistics. To deactivate, set browser.gatherUsageStats to false.
+
+
+  You can now view your Streamlit app in your browser.
+
+  URL: http://0.0.0.0:7501
+
+INFO:werkzeug:10.1.1.106 - - [01/Jan/2026 02:39:58] "POST /webhook HTTP/1.1" 200 -
+2026-01-01 02:43:04.481 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-01-01 02:43:06.864 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+  Stopping...
+🛡️ Iniciando Orquestador Cygnus V3...
+🖥️ Ecosistema listo. Interfaz: 7501 | Webhook: 7502
+ * Serving Flask app 'webhook_receiver'
+ * Debug mode: off
+INFO:werkzeug:[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:7502
+ * Running on http://10.1.1.11:7502
+INFO:werkzeug:[33mPress CTRL+C to quit[0m
+
+Collecting usage statistics. To deactivate, set browser.gatherUsageStats to false.
+
+
+  You can now view your Streamlit app in your browser.
+
+  URL: http://0.0.0.0:7501
+
+INFO:werkzeug:127.0.0.1 - - [01/Jan/2026 02:50:12] "POST /webhook HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [01/Jan/2026 02:52:58] "POST /webhook HTTP/1.1" 200 -
+2026-01-01 03:04:25.117 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-01-01 03:04:26.613 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+
+=== 5. Variables de entorno dentro del contenedor cbh_hub ===
+DB_HOST=127.0.0.1
+DB_NAME=cygnus_db
+DB_PASSWORD=cygnus_root
+DB_USER=root
+GPG_KEY=E3FF2839C048B25C084DEBE9B26995E310250568
+HOME=/root
+HOSTNAME=docker
+LANG=C.UTF-8
+PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+PYTHON_SHA256=00e07d7c0f2f0cc002432d1ee84d2a40dae404a99303e3f97701c10966c91834
+PYTHON_VERSION=3.9.25
+
+=== 6. Entrypoint.sh del hub ===
+#!/bin/bash
+echo "🛡️ Iniciando Orquestador Cygnus V3..."
+
+# Esto le dice a Python que busque módulos en la raíz del proyecto
+export PYTHONPATH="${PYTHONPATH}:/app"
+
+# 1. Iniciar Webhook (Segundo plano)
+python3 /app/hub/webhook_receiver.py &
+
+# 2. Iniciar Worker (Segundo plano)
+python3 /app/hub/worker.py &
+
+# 3. Iniciar Streamlit (Proceso Principal)
+echo "🖥️ Ecosistema listo. Interfaz: 7501 | Webhook: 7502"
+exec streamlit run /app/hub/main.py --server.port 7501 --server.address 0.0.0.0
+
+=== 7. Redes Docker usadas ===
+NETWORK ID     NAME                      DRIVER    SCOPE
+ab78e54ef7f3   bridge                    bridge    local
+198598bf21ea   cbh_cbh_network           bridge    local
+dfbf20630e6b   cbh_net                   bridge    local
+d299327da2b7   cbh_net_dev               bridge    local
+684f8a81aff2   cygnus-v2_default         bridge    local
+e46d6ee3252e   cygnus_network            bridge    local
+f84e21d948f0   espocrm_default           bridge    local
+05eadef4bd4a   host                      host      local
+c47afb844167   none                      null      local
+b16d777dcfab   rustdesk-server_default   bridge    local
+
+=== 8. Inspección básica de volúmenes y puertos del cbh_hub ===
+Puertos expuestos:
+{}
+
+Volúmenes montados:
+[
+    {
+        "Type": "bind",
+        "Source": "/home/nmiuc/ssll/cbh",
+        "Destination": "/app",
+        "Mode": "rw",
+        "RW": true,
+        "Propagation": "rprivate"
+    }
+]
+
+=== FIN DEL DIAGNÓSTICO ===

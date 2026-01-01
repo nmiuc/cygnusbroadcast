@@ -1,0 +1,7 @@
+streamlit
+flask
+mysql-connector-python
+requests
+pydantic
+python-dotenv
+gunicorn

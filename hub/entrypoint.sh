@@ -1,15 +1,15 @@
 #!/bin/bash
-echo "🛡️ Iniciando Orquestador Cygnus V3..."
+echo "🛡️ Iniciando Orquestador Cygnus V3.2..."
 
-# Esto le dice a Python que busque módulos en la raíz del proyecto
-export PYTHONPATH="${PYTHONPATH}:/app"
+# 1. Limpieza de procesos previos (Zombies)
+pkill -f python3
 
-# 1. Iniciar Webhook (Segundo plano)
-python3 /app/hub/webhook_receiver.py &
+# 2. Webhook (Puerto 7502)
+python3 /app/hub/webhook_receiver.py > /app/webhook.log 2>&1 &
 
-# 2. Iniciar Worker (Segundo plano)
-python3 /app/hub/worker.py &
+# 3. Worker (Motor de envíos)
+python3 /app/hub/worker.py > /app/worker.log 2>&1 &
 
-# 3. Iniciar Streamlit (Proceso Principal)
-echo "🖥️ Ecosistema listo. Interfaz: 7501 | Webhook: 7502"
+# 4. Streamlit (Interfaz Principal)
+echo "🖥️ Sistema operativo. Revisando worker.log..."
 exec streamlit run /app/hub/main.py --server.port 7501 --server.address 0.0.0.0
