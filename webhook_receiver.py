@@ -8,7 +8,7 @@ def registrar_baja(numero):
     try:
         conn = mariadb.connect(
             user="root", password="cygnus_root", 
-            host="127.0.0.1", port=3306, database="cygnus_db"
+            host="cbh_mariadb", port=3306, database="cygnus_db"
         )
         cur = conn.cursor()
         # Limpiar número (solo dígitos)

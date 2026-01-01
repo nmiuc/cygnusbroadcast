@@ -24,3 +24,5 @@ services:
       - DB_PASSWORD=cygnus_root
     depends_on:
       - mariadb
+    # ESTO ACTIVA EL FILTRO, EL ENVÍO Y LA WEB AUTOMÁTICAMENTE
+    command: /app/hub/entrypoint.sh
