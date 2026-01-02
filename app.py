@@ -1,3 +1,4 @@
+import spider_engine.spider as spider
 import streamlit as st
 import pandas as pd
 import sys
@@ -36,8 +37,11 @@ else:
         
         if menu == "Lanzar Campaña":
             # Cargamos las cuentas para el selector del emisor
-            cuentas = db.get_all_accounts()
-            tel_sel = st.selectbox("📱 Seleccionar Número Emisor", cuentas if cuentas else ["No hay cuentas"])
+            # Mapeo profesional: Nombre -> Numero
+            data_acc = db.get_all_accounts_full()
+            dict_emisores = {f"{acc['name']} ({acc['phone']})": acc['phone'] for acc in data_acc} if data_acc else {}
+            emisor_visual = st.selectbox("📱 Seleccionar Emisor", options=list(dict_emisores.keys()) if dict_emisores else ["No hay cuentas"])
+            tel_sel = dict_emisores.get(emisor_visual)
             
             video_url = st.text_input("URL Video")
             if video_url: st.video(video_url.strip())
@@ -89,7 +93,13 @@ else:
                         lista_final, _, _ = db.save_and_cross_data('Campaña ' + u_off, df.to_dict('records'))
                         msg_final = f'{mensaje}' + chr(10) + chr(10) + 'Para detener estos mensajes, responda: DETENER'
                         placeholder = st.empty()
-                        db.execute_real_send('Campaña Wilmer', lista_final, video_url, msg_final, placeholder, tel_sel)
+                        # Obtener token dinámico del emisor seleccionado
+                        acc_info = db.get_account_info(tel_sel)
+                        token_actual = acc_info[0] if acc_info else None
+                        if token_actual:
+                            for d in lista_final:
+                                spider.main(d['numero'], msg_final, video_url, token_actual)
+                        else: st.error('❌ No se encontró el Token para este emisor.')
     elif menu == "Configuración":
         st.title("Configuración del Sistema")
         tab_bajas, tab_api, tab_users = st.tabs(["Gestión de Exclusiones", "Credenciales", "Usuarios y Roles"])

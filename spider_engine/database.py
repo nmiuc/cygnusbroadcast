@@ -68,7 +68,7 @@ def register_campaign_to_queue(nombre, emisor, api_key, video, lista_destinatari
     except: return None
     finally: conn.close()
 
-def save_and_cross_data(datos):
+def save_and_cross_data(nombre_camp, datos):
     conn = get_db_connection(); cur = conn.cursor()
     cur.execute("SELECT numero FROM blacklist"); bl = {r[0] for r in cur.fetchall()}; conn.close()
     vistos, lista_final, dups, bajas_count = set(), [], 0, 0
