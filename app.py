@@ -145,9 +145,9 @@ else:
             data_acc = db.get_all_accounts_full()
             if data_acc:
                 df_view = pd.DataFrame(data_acc)
-                df_view = df_view[['name', 'phone', 'key', 'phone']].copy()
+                df_view = df_view[['name', 'phone', 'key', 'oficina']].copy()
                 df_view['key'] = df_view['key'].apply(lambda x: f'{str(x)[:4]}****{str(x)[-4:]}' if len(str(x)) > 8 else '****')
-                df_view.columns = ['Cuenta', 'Número', 'API Key', 'Session ID']
+                df_view.columns = ['Cuenta', 'Número', 'API Key', 'Oficina']
                 st.table(df_view)
                 st.markdown('---')
                 opciones_edit = {f"{acc['name']} ({acc['phone']})": acc for acc in data_acc}
