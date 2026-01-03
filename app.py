@@ -4,6 +4,7 @@ import pandas as pd
 import sys
 import os
 import importlib
+uploaded_file = None
 from auth import show_login
 
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
