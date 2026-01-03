@@ -97,8 +97,17 @@ else:
                         acc_info = db.get_account_info(tel_sel)
                         token_actual = acc_info[0] if acc_info else None
                         if token_actual:
-                            for d in lista_final:
-                                spider.main(d['numero'], msg_final, video_url, token_actual)
+                            import time
+                            barra = st.progress(0)
+                            txt_est = st.empty()
+                            for i, d in enumerate(lista_final):
+                                txt_est.text(f'🚀 Enviando {i+1}/{len(lista_final)} -> {d["numero"]}')
+                                try:
+                                    spider.main(d['numero'], msg_final, video_url, token_actual)
+                                    time.sleep(6)
+                                except Exception as e: st.warning(f'⚠️ Error en {d["numero"]}: {e}')
+                                barra.progress((i + 1) / len(lista_final))
+                            st.success('✅ ¡Campaña completada!')
                         else: st.error('❌ No se encontró el Token para este emisor.')
     elif menu == "Configuración":
         st.title("Configuración del Sistema")
