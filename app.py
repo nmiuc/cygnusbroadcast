@@ -141,19 +141,20 @@ else:
             except Exception as e: st.error(f"Error: {e}")
 
         with tab_api:
-            st.subheader("🛡️ Gestión de Cuentas Wasender")
-            conn = db.get_db_connection()
-            df_acc = pd.read_sql("SELECT phone_num, api_key, session_id FROM system_accounts", conn)
-            conn.close()
-            
-            opciones = ["Seleccione..."] + df_acc['phone_num'].tolist() if not df_acc.empty else ["Seleccione..."]
-            tel_config = st.selectbox("📞 Seleccionar Cuenta para editar:", opciones)
-            
-            if tel_config != "Seleccione...":
-                row = df_acc[df_acc['phone_num'] == tel_config].iloc[0]
-                st.info(f"**Cuenta activa:** {tel_config}")
-
-            st.markdown("---")
+            st.subheader('🛡️ Gestión de Cuentas Wasender')
+            data_acc = db.get_all_accounts_full()
+            if data_acc:
+                df_view = pd.DataFrame(data_acc)
+                df_view = df_view[['name', 'phone', 'key', 'phone']].copy()
+                df_view['key'] = df_view['key'].apply(lambda x: f'{str(x)[:4]}****{str(x)[-4:]}' if len(str(x)) > 8 else '****')
+                df_view.columns = ['Cuenta', 'Número', 'API Key', 'Session ID']
+                st.table(df_view)
+                st.markdown('---')
+                opciones_edit = {f"{acc['name']} ({acc['phone']})": acc for acc in data_acc}
+                tel_config = st.selectbox('📞 Seleccionar Cuenta para editar:', options=['Seleccione...'] + list(opciones_edit.keys()))
+                if tel_config != 'Seleccione...':
+                    acc_sel = opciones_edit[tel_config]
+                    st.info(f'**Editando:** {tel_config}')
             with st.expander("➕ AGREGAR / ACTUALIZAR CUENTA"):
                 n_tel = st.text_input("Número (+...)")
                 n_key = st.text_input("API Key", type="password")
